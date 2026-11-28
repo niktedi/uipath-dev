@@ -15,7 +15,7 @@
     },
     {
       "Type": "ProcessOrchestration",
-      "ProjectRelativePath": "BPMN/project.uiproj",
+      "ProjectRelativePath": "MailboxTriageProcess/project.uiproj",
       "Id": "f2baba3e-730a-45f0-a985-4f6483e41e10"
     }
   ],

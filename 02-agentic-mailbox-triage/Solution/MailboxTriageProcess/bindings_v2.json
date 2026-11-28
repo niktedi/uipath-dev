@@ -1,0 +1,196 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "EventTrigger",
+      "key": "bc15d384-8cf7-4056-91da-3cb7d8f441a3_Event_start",
+      "id": "EventTriggerbc15d384-8cf7-4056-91da-3cb7d8f441a3_Event_start",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+          "isExpression": false
+        },
+        "EntryPointUniqueId": {
+          "defaultValue": "4c6f64c1-0fef-4765-84b2-0432c8600237",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "UseConnectionService": "true",
+        "Connector": "uipath-google-gmail",
+        "ActivityName": "Email received",
+        "BindingsVersion": "2.2",
+        "ObjectName": "Message",
+        "Operation": "EMAIL_RECEIVED",
+        "FilterExpression": "(ParentFolders[?ID=='Label_7375217667012996179'])"
+      }
+    },
+    {
+      "resource": "Property",
+      "key": "Event_start",
+      "value": {
+        "ParentFolders[*].ID": {
+          "defaultValue": "Label_7375217667012996179",
+          "isExpression": false
+        }
+      },
+      "activityDisplayName": "Connector",
+      "metadata": {
+        "ActivityName": "Email received",
+        "BindingsVersion": "2.2",
+        "ObjectName": "Message",
+        "Operation": "EMAIL_RECEIVED",
+        "ParentResourceKey": "EventTrigger.bc15d384-8cf7-4056-91da-3cb7d8f441a3_Event_start",
+        "TriggerCreateParameters": "ParentFolders[*].ID",
+        "DebugQueryParameters": "ParentFolders[*].ID"
+      },
+      "id": "Property_Event_start"
+    },
+    {
+      "resource": "app",
+      "key": "BankDetailsReview",
+      "id": "appBankDetailsReview",
+      "value": {
+        "name": {
+          "defaultValue": "BankDetailsReview",
+          "isExpression": false,
+          "displayName": "App name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Review bank details",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "Connection",
+      "key": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+      "id": "Connectionbc15d384-8cf7-4056-91da-3cb7d8f441a3",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+          "isExpression": false,
+          "displayName": "uipath-google-gmail connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Email received",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-google-gmail connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-google-gmail"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "MailboxTriage.GetEmail",
+      "id": "processMailboxTriage.GetEmail",
+      "value": {
+        "name": {
+          "defaultValue": "MailboxTriage.GetEmail",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Get Mail",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "MailboxTriageAgent",
+      "id": "processMailboxTriageAgent",
+      "value": {
+        "name": {
+          "defaultValue": "MailboxTriageAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Classify email",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "MailboxTriage.FinalizeEmail",
+      "id": "processMailboxTriage.FinalizeEmail",
+      "value": {
+        "name": {
+          "defaultValue": "MailboxTriage.FinalizeEmail",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Finalize Email",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "MailboxTriage.CheckBankDetails",
+      "id": "processMailboxTriage.CheckBankDetails",
+      "value": {
+        "name": {
+          "defaultValue": "MailboxTriage.CheckBankDetails",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Check bank details",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "MailboxTriage.CreateVendorRecheck",
+      "id": "processMailboxTriage.CreateVendorRecheck",
+      "value": {
+        "name": {
+          "defaultValue": "MailboxTriage.CreateVendorRecheck",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Create vendor recheck",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "MailboxTriage.SaveInvoiceAttachments",
+      "id": "processMailboxTriage.SaveInvoiceAttachments",
+      "value": {
+        "name": {
+          "defaultValue": "MailboxTriage.SaveInvoiceAttachments",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Save invoice attachments",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    }
+  ]
+}

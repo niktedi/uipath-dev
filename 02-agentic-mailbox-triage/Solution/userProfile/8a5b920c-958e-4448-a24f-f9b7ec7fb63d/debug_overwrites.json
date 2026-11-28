@@ -1,0 +1,88 @@
+{
+  "docVersion": "1.0.0",
+  "tenants": [
+    {
+      "tenantKey": "1856c6c1-b1a6-4e7c-8344-88450f4977fe",
+      "resources": [
+        {
+          "solutionResourceKey": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+            "resourceName": "uibot778@gmail.com",
+            "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "folderFullyQualifiedName": "uipath-dev",
+            "folderPath": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "type": "Reference",
+            "kind": "connection"
+          }
+        },
+        {
+          "solutionResourceKey": "79e07bdf-d0fb-4cbf-97a6-8a3364b7bdf9",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "79e07bdf-d0fb-4cbf-97a6-8a3364b7bdf9",
+            "resourceName": "MailboxTriage.GetEmail",
+            "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "folderFullyQualifiedName": "uipath-dev",
+            "folderPath": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "type": "Reference",
+            "kind": "process"
+          }
+        },
+        {
+          "solutionResourceKey": "ed94acc6-e0c7-42c0-8b2f-8e25598207c7",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "ed94acc6-e0c7-42c0-8b2f-8e25598207c7",
+            "resourceName": "MailboxTriage.FinalizeEmail",
+            "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "folderFullyQualifiedName": "uipath-dev",
+            "folderPath": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "type": "Reference",
+            "kind": "process"
+          }
+        },
+        {
+          "solutionResourceKey": "02092fea-9587-4809-80d6-83bd23d0a41e",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "02092fea-9587-4809-80d6-83bd23d0a41e",
+            "resourceName": "MailboxTriage.CheckBankDetails",
+            "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "folderFullyQualifiedName": "uipath-dev",
+            "folderPath": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "type": "Reference",
+            "kind": "process"
+          }
+        },
+        {
+          "solutionResourceKey": "05d7191c-d426-4f6d-a0fd-023900a7c517",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "05d7191c-d426-4f6d-a0fd-023900a7c517",
+            "resourceName": "MailboxTriage.CreateVendorRecheck",
+            "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "folderFullyQualifiedName": "uipath-dev",
+            "folderPath": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "type": "Reference",
+            "kind": "process"
+          }
+        },
+        {
+          "solutionResourceKey": "2610e174-e05a-4c1e-8888-a75d82045e3c",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "2610e174-e05a-4c1e-8888-a75d82045e3c",
+            "resourceName": "MailboxTriage.SaveInvoiceAttachments",
+            "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "folderFullyQualifiedName": "uipath-dev",
+            "folderPath": "923b73cb-6ee7-488d-bb43-c4539e2889ac",
+            "type": "Reference",
+            "kind": "process"
+          }
+        }
+      ]
+    }
+  ]
+}

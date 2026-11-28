@@ -1,0 +1,33 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "UipathDev.MailboxTriage",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [
+      {
+        "name": "UipathDev.MailboxTriage.0.5.0.nupkg",
+        "kind": "Package",
+        "version": "0.5.0",
+        "url": "https://cloud.uipath.com/ca4d2442-f24e-4295-bab2-250b0be5720c/1856c6c1-b1a6-4e7c-8344-88450f4977fe/orchestrator_/odata/Processes/UiPath.Server.Configuration.OData.DownloadPackage(key=\u0027UipathDev.MailboxTriage:0.5.0\u0027)?feedId=3a507b93-58ca-47bf-8e79-b6df5fa9f8c7",
+        "key": "UipathDev.MailboxTriage_0.5.0"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": "UipathDev.MailboxTriage.0.5.0.nupkg",
+      "fileReference": "UipathDev.MailboxTriage_0.5.0",
+      "name": "UipathDev.MailboxTriage",
+      "description": null
+    },
+    "locks": [],
+    "key": "UipathDev.MailboxTriage:0.5.0"
+  }
+}

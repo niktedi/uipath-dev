@@ -1,0 +1,148 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "MailboxTriage.SaveInvoiceAttachments",
+    "kind": "process",
+    "type": "process",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "UipathDev.MailboxTriage",
+        "kind": "Package"
+      }
+    ],
+    "runtimeDependencies": [
+      {
+        "bindingType": "asset",
+        "bindingKey": "uipath-dev.MT_VendorMasterSheetId",
+        "bindingValues": {},
+        "resourceKind": "Asset",
+        "resourceKey": "7cc3c9f0-8d9f-4aef-b59a-bfaf1be63b43",
+        "resourceName": "MT_VendorMasterSheetId",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "Connection",
+        "bindingKey": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2SheetsReadTable",
+        "bindingValues": {},
+        "resourceKind": "Connection",
+        "resourceKey": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "queue",
+        "bindingKey": "uipath-dev.VV_VerificationQueue",
+        "bindingValues": {},
+        "resourceKind": "Queue",
+        "resourceKey": "0192dc90-ad47-49ad-8218-fbffff178dfc",
+        "resourceName": "VV_VerificationQueue",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "asset",
+        "bindingKey": "uipath-dev.MT_TriageLogSheetId",
+        "bindingValues": {},
+        "resourceKind": "Asset",
+        "resourceKey": "c10ca0bc-b74f-4937-b66a-51ef96288380",
+        "resourceName": "MT_TriageLogSheetId",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "Connection",
+        "bindingKey": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2SheetsUpsertByKey",
+        "bindingValues": {},
+        "resourceKind": "Connection",
+        "resourceKey": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "Connection",
+        "bindingKey": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+        "bindingValues": {},
+        "resourceKind": "Connection",
+        "resourceKey": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "asset",
+        "bindingKey": "uipath-dev.MT_InvoiceInboxFolderId",
+        "bindingValues": {},
+        "resourceKind": "Asset",
+        "resourceKey": "2f626c71-1d98-4d83-892c-708a91762115",
+        "resourceName": "MT_InvoiceInboxFolderId",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "Connection",
+        "bindingKey": "05f29d7f-f635-477a-8b94-00df1ac3ac24",
+        "bindingValues": {},
+        "resourceKind": "Connection",
+        "resourceKey": "05f29d7f-f635-477a-8b94-00df1ac3ac24",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      },
+      {
+        "bindingType": "Property",
+        "bindingKey": "bc15d384-8cf7-4056-91da-3cb7d8f441a3.For Each Email",
+        "bindingValues": {},
+        "resourceKind": "Unknown"
+      },
+      {
+        "bindingType": "queue",
+        "bindingKey": "uipath-dev.tmpqueue",
+        "bindingValues": {},
+        "resourceKind": "Queue",
+        "resourceKey": "04f2044c-cbc7-4a22-8a4e-0b6edfe216af",
+        "resourceName": "tmpqueue",
+        "folderKey": "923b73cb-6ee7-488d-bb43-c4539e2889ac"
+      }
+    ],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Process",
+      "jobPriority": "Medium",
+      "jobRecording": "Disabled",
+      "duration": 40,
+      "frequency": 500,
+      "quality": 100,
+      "remoteControlAccess": "None",
+      "environmentVariables": "",
+      "referencedAssets": null,
+      "name": "MailboxTriage.SaveInvoiceAttachments",
+      "description": "Mailbox triage: RPA steps called by Maestro (GetEmail, CheckBankDetails, \u2026)",
+      "package": {
+        "name": "UipathDev.MailboxTriage",
+        "key": "UipathDev.MailboxTriage:0.5.0"
+      },
+      "packageName": "UipathDev.MailboxTriage",
+      "packageVersion": "0.5.0",
+      "entryPointUniqueId": "52239fae-fa77-4124-a8c4-023c5b38436f",
+      "entryPointName": "SaveInvoiceAttachments.xaml",
+      "inputArguments": null,
+      "inputArgumentsSchema": null,
+      "outputArgumentsSchema": null,
+      "inputArgumentsSchemaV2": "{\n  \u0022type\u0022: \u0022object\u0022,\n  \u0022properties\u0022: {\n    \u0022in_MessageId\u0022: {\n      \u0022type\u0022: \u0022string\u0022\n    }\n  },\n  \u0022required\u0022: []\n}",
+      "outputArgumentsSchemaV2": "{\n  \u0022type\u0022: \u0022object\u0022,\n  \u0022properties\u0022: {\n    \u0022out_SavedCount\u0022: {\n      \u0022type\u0022: \u0022integer\u0022,\n      \u0022minimum\u0022: -2147483648,\n      \u0022maximum\u0022: 2147483647\n    },\n    \u0022out_SavedFileIds\u0022: {\n      \u0022type\u0022: \u0022string\u0022\n    }\n  }\n}",
+      "hiddenForAttendedUser": false,
+      "alwaysRunning": false,
+      "autoStartProcess": false,
+      "targetFrameworkValue": "Windows",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "retentionBucketRef": null,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "staleRetentionBucketRef": null,
+      "entryPoints": "[{\u0022UniqueId\u0022:\u0022cbc5ced6-04f2-4ed2-91c3-751a521105f8\u0022,\u0022Path\u0022:\u0022CheckBankDetails.xaml\u0022,\u0022DisplayName\u0022:null,\u0022InputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022in_AgentNip\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_AgentIban\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_FoundIbans\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_From\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_MessageId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_AgentVendorName\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  },\\n  \\\u0022required\\\u0022: []\\n}\u0022,\u0022OutputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022out_RiskReasons\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_RiskLevel\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_WhiteListRequestId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_IbanOnWhiteList\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_WhiteListStatus\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_NewIban\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_VendorNip\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_CurrentIban\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_VendorName\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_VendorId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_SenderKnown\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022boolean\\\u0022\\n    },\\n    \\\u0022out_IbanKnown\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022boolean\\\u0022\\n    },\\n    \\\u0022out_IbanValid\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022boolean\\\u0022\\n    },\\n    \\\u0022out_VendorFound\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022boolean\\\u0022\\n    }\\n  }\\n}\u0022,\u0022Type\u0022:1,\u0022TargetRuntime\u0022:null,\u0022ContentRoot\u0022:null,\u0022DataVariation\u0022:null,\u0022Id\u0022:6982739},{\u0022UniqueId\u0022:\u0022cbd7fe1f-5845-45af-9080-9b84f7374e19\u0022,\u0022Path\u0022:\u0022CreateVendorRecheck.xaml\u0022,\u0022DisplayName\u0022:null,\u0022InputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022in_NewIban\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_VendorId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_ApprovedAt\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_ReviewerEmail\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_MessageId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  },\\n  \\\u0022required\\\u0022: []\\n}\u0022,\u0022OutputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022out_Reference\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  }\\n}\u0022,\u0022Type\u0022:1,\u0022TargetRuntime\u0022:null,\u0022ContentRoot\u0022:null,\u0022DataVariation\u0022:null,\u0022Id\u0022:6982740},{\u0022UniqueId\u0022:\u0022f57d6bf7-ad26-45ec-8f31-6794ca0f9617\u0022,\u0022Path\u0022:\u0022FinalizeEmail.xaml\u0022,\u0022DisplayName\u0022:null,\u0022InputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022in_SavedFileIds\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_RecheckReference\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_ReviewComment\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_Reviewer\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_ReviewOutcome\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_RiskReasons\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_RiskLevel\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_RiskSignals\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_Entities\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_Summary\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_Language\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_ConfidenceThreshold\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022number\\\u0022,\\n      \\\u0022minimum\\\u0022: -1.7976931348623157E\u002B308,\\n      \\\u0022maximum\\\u0022: 1.7976931348623157E\u002B308\\n    },\\n    \\\u0022in_Confidence\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022number\\\u0022,\\n      \\\u0022minimum\\\u0022: -1.7976931348623157E\u002B308,\\n      \\\u0022maximum\\\u0022: 1.7976931348623157E\u002B308\\n    },\\n    \\\u0022in_Class\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_FoundIbans\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_Subject\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_From\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_ReceivedAt\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022in_MessageId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  },\\n  \\\u0022required\\\u0022: []\\n}\u0022,\u0022OutputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022out_Route\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  }\\n}\u0022,\u0022Type\u0022:1,\u0022TargetRuntime\u0022:null,\u0022ContentRoot\u0022:null,\u0022DataVariation\u0022:null,\u0022Id\u0022:6982741},{\u0022UniqueId\u0022:\u002218040c94-4d62-4ab0-8d3f-819e9e011833\u0022,\u0022Path\u0022:\u0022GetEmail.xaml\u0022,\u0022DisplayName\u0022:null,\u0022InputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022in_MessageId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  },\\n  \\\u0022required\\\u0022: []\\n}\u0022,\u0022OutputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022out_FoundNips\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_FoundIbans\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_AttachmentNames\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_BodyText\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_ReceivedAt\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_Subject\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_From\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    },\\n    \\\u0022out_AlreadyProcessed\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022boolean\\\u0022\\n    }\\n  }\\n}\u0022,\u0022Type\u0022:1,\u0022TargetRuntime\u0022:null,\u0022ContentRoot\u0022:null,\u0022DataVariation\u0022:null,\u0022Id\u0022:6982742},{\u0022UniqueId\u0022:\u002252239fae-fa77-4124-a8c4-023c5b38436f\u0022,\u0022Path\u0022:\u0022SaveInvoiceAttachments.xaml\u0022,\u0022DisplayName\u0022:null,\u0022InputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022in_MessageId\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  },\\n  \\\u0022required\\\u0022: []\\n}\u0022,\u0022OutputArguments\u0022:\u0022{\\n  \\\u0022type\\\u0022: \\\u0022object\\\u0022,\\n  \\\u0022properties\\\u0022: {\\n    \\\u0022out_SavedCount\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022integer\\\u0022,\\n      \\\u0022minimum\\\u0022: -2147483648,\\n      \\\u0022maximum\\\u0022: 2147483647\\n    },\\n    \\\u0022out_SavedFileIds\\\u0022: {\\n      \\\u0022type\\\u0022: \\\u0022string\\\u0022\\n    }\\n  }\\n}\u0022,\u0022Type\u0022:1,\u0022TargetRuntime\u0022:null,\u0022ContentRoot\u0022:null,\u0022DataVariation\u0022:null,\u0022Id\u0022:6982743}]",
+      "connections": null,
+      "tags": []
+    },
+    "locks": [],
+    "key": "2610e174-e05a-4c1e-8888-a75d82045e3c"
+  }
+}

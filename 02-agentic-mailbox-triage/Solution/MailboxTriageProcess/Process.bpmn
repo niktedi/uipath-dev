@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="x-uipath-initial-diagram" targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="0b45e297">
+  <bpmn:process id="Process_1" name="Process" isExecutable="false">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:inputOutput id="error3" name="Error" type="jsonSchema" elementId="Activity_0wbJ20"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="foundNips" name="foundNips" type="string" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="foundIbans" name="foundIbans" type="string" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="attachmentNames" name="attachmentNames" type="string" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="bodyText" name="bodyText" type="string" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="receivedAt" name="receivedAt" type="string" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="subject" name="subject" type="string" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="from" name="from" type="string" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="alreadyProcessed" name="alreadyProcessed" type="boolean" elementId="Activity_0wbJ20" />
+        <uipath:inputOutput id="agentError" name="agentError" type="jsonSchema" elementId="Activity_vtc3gH"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="emailClass" name="emailClass" type="string" elementId="Activity_vtc3gH" />
+        <uipath:inputOutput id="confidence" name="confidence" type="number" elementId="Activity_vtc3gH" />
+        <uipath:inputOutput id="language" name="language" type="string" elementId="Activity_vtc3gH" />
+        <uipath:inputOutput id="summary" name="summary" type="string" elementId="Activity_vtc3gH" />
+        <uipath:inputOutput id="entities" name="entities" type="jsonSchema" elementId="Activity_vtc3gH"><![CDATA[{"type":"object","properties":{"vendorName":{"type":"string"},"vendorNip":{"type":"string"},"newIban":{"type":"string"},"invoiceNumber":{"type":"string"},"amount":{"type":"string"},"currency":{"type":"string"},"dueDate":{"type":"string"}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="riskSignals" name="riskSignals" type="jsonSchema" elementId="Activity_vtc3gH"><![CDATA[{"type":"array","items":{"type":"string"},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error5" name="Error" type="jsonSchema" elementId="Event_q4utKQ"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error6" name="Error" type="jsonSchema" elementId="Activity_tqCUmh"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="route" name="route" type="string" elementId="Activity_tqCUmh" />
+        <uipath:inputOutput id="error7" name="Error" type="jsonSchema" elementId="Activity_aAqpOz"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="riskReasons" name="riskReasons" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="riskLevel" name="riskLevel" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="whiteListRequestId" name="whiteListRequestId" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="ibanOnWhiteList" name="ibanOnWhiteList" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="whiteListStatus" name="whiteListStatus" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="newIban" name="newIban" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="vendorNip" name="vendorNip" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="currentIban" name="currentIban" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="vendorName" name="vendorName" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="vendorId" name="vendorId" type="string" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="senderKnown" name="senderKnown" type="boolean" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="ibanKnown" name="ibanKnown" type="boolean" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="ibanValid" name="ibanValid" type="boolean" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="vendorFound" name="vendorFound" type="boolean" elementId="Activity_aAqpOz" />
+        <uipath:inputOutput id="reviewError" name="reviewError" type="jsonSchema" elementId="Activity_7FmkhG"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="reviewComment" name="reviewComment" type="string" elementId="Activity_7FmkhG" />
+        <uipath:inputOutput id="reviewOutcome" name="reviewOutcome" type="string" elementId="Activity_7FmkhG" />
+        <uipath:inputOutput id="reviewTask" name="reviewTask" type="jsonSchema" elementId="Activity_7FmkhG"><![CDATA[{"type":"object","displayName":"All Task Properties","properties":{"Id":{"type":"integer","description":"Task identifier"},"Key":{"type":"string","description":"Unique task identifier (UUID)"},"Title":{"type":"string","description":"Task title"},"Status":{"type":"string","description":"Task status: Unassigned, Pending, or Completed"},"Action":{"type":"string","description":"Action taken on the task"},"ActionLabel":{"type":"string","description":"Action display label"},"Priority":{"type":"string","description":"Task priority: Low, Medium, High, or Critical"},"Type":{"type":"string","description":"Task type (e.g. FormTask, AppTask, QuickFormTask)"},"Data":{"type":"object","description":"Task form field values"},"CompletedByUser":{"type":"object","description":"User who completed the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUser":{"type":"object","description":"User currently assigned to the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUserId":{"type":"integer","description":"ID of the assigned user"},"TaskAssignmentCriteria":{"type":"string","description":"Assignment criteria: SingleUser, Workload, AllUsers, RoundRobin, or Hierarchy"},"TaskAssignees":{"type":"array","description":"List of users assigned to the task","items":{"type":"object","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}}},"CompletionTime":{"type":"string","description":"Task completion timestamp"},"CreationTime":{"type":"string","description":"Task creation timestamp"},"LastModificationTime":{"type":"string","description":"Last modification timestamp"},"LastAssignedTime":{"type":"string","description":"Last assignment timestamp"},"OrganizationUnitId":{"type":"integer","description":"Folder/organization unit ID"},"OrganizationUnitFullyQualifiedName":{"type":"string","description":"Fully qualified folder name"},"ParentOperationId":{"type":"string","description":"Operation ID that created this task"},"CreatorJobKey":{"type":"string","description":"Key of the job that created this task (UUID)"},"ExternalTag":{"type":"string","description":"External system identifier"},"ProcessingTime":{"type":"integer","description":"Time spent in assigned state"},"WaitJobState":{"type":"string","description":"State of the waiting job"},"WaitJobKey":{"type":"string","description":"Key of the waiting job (UUID)"},"TaskSchemaKey":{"type":"string","description":"Schema key for QuickFormTask (UUID)"},"IsDeleted":{"type":"boolean"},"IsCurrentUserInAllUserAssignedGroup":{"type":"boolean"},"CreatorUserId":{"type":"integer","description":"ID of the user who created the task"},"LastModifierUserId":{"type":"integer","description":"ID of the last user to modify the task"},"DeleterUserId":{"type":"integer"},"DeletionTime":{"type":"string"},"Tags":{"type":"array","description":"Tags associated to the task","items":{"type":"object","properties":{"Name":{"type":"string"},"DisplayName":{"type":"string"},"Value":{"type":"string"},"DisplayValue":{"type":"string"}}}},"TaskDefinitionPropertiesId":{"type":"integer","description":"Task definition properties ID"},"AppTasksMetadata":{"type":"object","description":"App task metadata","properties":{"Id":{"type":"integer"},"AppId":{"type":"string","description":"Associated App ID"},"AppVersion":{"type":"integer","description":"Associated App version"},"AppProcessKey":{"type":"string","description":"App process key (UUID)"},"FolderKey":{"type":"string","description":"Folder key (UUID)"},"Runtime":{"type":"string","description":"Serverless or Unattended"},"AppType":{"type":"string","description":"Custom or Dynamic"},"CreationTime":{"type":"string"},"CreatorUserId":{"type":"integer"},"CreatorUserKey":{"type":"string","description":"Creator user key (UUID)"}}},"TaskSlaDetails":{"type":"array","description":"Task SLA details","items":{"type":"object","properties":{"ExpiryTime":{"type":"string","description":"SLA expiry timestamp"},"StartCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"EndCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"Status":{"type":"string","description":"OverdueLater, OverdueSoon, Overdue, or CompletedInTime"}}}},"TaskSource":{"type":"object","description":"Task source information","properties":{"SourceName":{"type":"string","description":"Agent, Workflow, Maestro, CaseManagement, or Default"},"SourceId":{"type":"string"},"JobId":{"type":"string"}}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error8" name="Error" type="jsonSchema" elementId="Activity_XSuYSg"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="recheckReference" name="recheckReference" type="string" elementId="Activity_XSuYSg" />
+        <uipath:inputOutput id="response" name="response" type="jsonSchema" elementId="Event_start"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Attachments[*]":{"title":"Attachments","type":"array","items":{"$ref":"#/definitions/Attachments[*]"}},"BCC[*]":{"title":"Bcc","type":"array","items":{"$ref":"#/definitions/BCC[*]"}},"CC[*]":{"title":"Cc","type":"array","items":{"$ref":"#/definitions/CC[*]"}},"HasAttachments":{"title":"With attachments only","type":"boolean"},"Categories[*]":{"title":"Categories","type":"array","items":{"$ref":"#/definitions/Categories[*]"}},"To[*]":{"title":"To","type":"array","items":{"$ref":"#/definitions/To[*]"}},"From":{"title":"From","$ref":"#/definitions/From"},"Subject":{"title":"Subject","type":"string"},"ParentFolders[*]":{"title":"Parent folders","type":"array","items":{"$ref":"#/definitions/ParentFolders[*]"}},"Importance":{"title":"Importance","type":"string"},"Sensitivity":{"title":"Sensitivity","type":"string"},"Type":{"title":"Type","type":"string"},"ThreadID":{"title":"Thread","type":"string"},"ID":{"title":"Id","type":"string"},"Body":{"title":"Body","type":"string"}},"definitions":{"Attachments[*]":{"type":"object","properties":{"MIMEType":{"title":"Attachment mime type","type":"string"},"ID":{"title":"Attachment ID","type":"string"},"Name":{"title":"Attachment name","type":"string"},"Size":{"title":"Attachment size","type":"integer"}}},"BCC[*]":{"type":"object","properties":{"Name":{"title":"Bcc name","type":"string"},"Email":{"title":"Bcc email","type":"string"}}},"CC[*]":{"type":"object","properties":{"Email":{"title":"Cc","type":"string"},"Name":{"title":"Cc name","type":"string"}}},"Categories[*]":{"type":"object","properties":{"ID":{"title":"Category ID","type":"string"},"Name":{"title":"Category name","type":"string"}}},"To[*]":{"type":"object","properties":{"Email":{"title":"To","type":"string"},"Name":{"title":"Recipient name","type":"string"}}},"From":{"type":"object","properties":{"Email":{"title":"From","type":"string"},"Name":{"title":"Sender name","type":"string"}}},"ParentFolders[*]":{"type":"object","properties":{"ID":{"title":"Email folder or label","type":"string"},"Name":{"title":"Label","type":"string"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error2" name="Error" type="jsonSchema" elementId="Event_start"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="messageId" name="messageId" type="string" elementId="Event_start" custom="true" />
+        <uipath:inputOutput id="confidenceThreshold" name="confidenceThreshold" type="double" elementId="Event_start" custom="true" />
+        <uipath:inputOutput id="error9" name="Error" type="jsonSchema" elementId="Activity_SCtw5I"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="savedCount" name="savedCount" type="integer" elementId="Activity_SCtw5I" />
+        <uipath:inputOutput id="savedFileIds" name="savedFileIds" type="string" elementId="Activity_SCtw5I" />
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="bL2QOBqyG" name="folderPath" type="string" resource="app" resourceKey="BankDetailsReview" propertyAttribute="folderPath" />
+        <uipath:binding id="bDS6iid8y" name="name" type="string" default="BankDetailsReview" resource="app" resourceKey="BankDetailsReview" propertyAttribute="name" />
+        <uipath:binding id="bL2eGOBzF" name="uipath-google-gmail connection" type="string" default="bc15d384-8cf7-4056-91da-3cb7d8f441a3" resource="Connection" resourceKey="bc15d384-8cf7-4056-91da-3cb7d8f441a3" propertyAttribute="ConnectionId" />
+        <uipath:binding id="bIoSVzG8y" name="FolderKey" type="string" default="923b73cb-6ee7-488d-bb43-c4539e2889ac" resource="Connection" resourceKey="bc15d384-8cf7-4056-91da-3cb7d8f441a3" propertyAttribute="folderKey" />
+        <uipath:binding id="bloL4E7Z1" name="folderPath" type="string" resource="process" resourceKey="MailboxTriage.GetEmail" propertyAttribute="folderPath" />
+        <uipath:binding id="bJyyje8iK" name="name" type="string" default="MailboxTriage.GetEmail" resource="process" resourceKey="MailboxTriage.GetEmail" propertyAttribute="name" />
+        <uipath:binding id="biMSvNqZ1" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="MailboxTriageAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="bBT6wSPs2" name="name" type="string" default="MailboxTriageAgent" resource="process" resourceSubType="Agent" resourceKey="MailboxTriageAgent" propertyAttribute="name" />
+        <uipath:binding id="bpkG8Q5QO" name="folderPath" type="string" resource="process" resourceKey="MailboxTriage.FinalizeEmail" propertyAttribute="folderPath" />
+        <uipath:binding id="bwc7OpumL" name="name" type="string" default="MailboxTriage.FinalizeEmail" resource="process" resourceKey="MailboxTriage.FinalizeEmail" propertyAttribute="name" />
+        <uipath:binding id="b6nWs4i73" name="folderPath" type="string" resource="process" resourceKey="MailboxTriage.CheckBankDetails" propertyAttribute="folderPath" />
+        <uipath:binding id="bU8qTJVVo" name="name" type="string" default="MailboxTriage.CheckBankDetails" resource="process" resourceKey="MailboxTriage.CheckBankDetails" propertyAttribute="name" />
+        <uipath:binding id="bRTnUhmKt" name="folderPath" type="string" resource="process" resourceKey="MailboxTriage.CreateVendorRecheck" propertyAttribute="folderPath" />
+        <uipath:binding id="bqluV6pdj" name="name" type="string" default="MailboxTriage.CreateVendorRecheck" resource="process" resourceKey="MailboxTriage.CreateVendorRecheck" propertyAttribute="name" />
+        <uipath:binding id="bXUnS5n17" name="folderPath" type="string" resource="process" resourceKey="MailboxTriage.SaveInvoiceAttachments" propertyAttribute="folderPath" />
+        <uipath:binding id="b8bqljCG5" name="name" type="string" default="MailboxTriage.SaveInvoiceAttachments" resource="process" resourceKey="MailboxTriage.SaveInvoiceAttachments" propertyAttribute="name" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="21" />
+      <uipath:intsvcActivityConfig version="v2" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Event_start" name="Email received">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="4c6f64c1-0fef-4765-84b2-0432c8600237" />
+        <uipath:event version="v1">
+          <uipath:type value="Intsvc.EventTrigger" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-gmail" />
+            <uipath:input name="connection" type="string" value="=bindings.bL2eGOBzF" />
+            <uipath:input name="resourceKey" type="string" value="bc15d384-8cf7-4056-91da-3cb7d8f441a3" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bIoSVzG8y" />
+            <uipath:input name="method" type="string" />
+            <uipath:input name="path" type="string" />
+            <uipath:input name="objectName" type="string" value="Message" />
+            <uipath:input name="operation" type="string" value="EMAIL_RECEIVED" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"activityPropertyConfiguration":{"objectName":"Message","eventType":"EMAIL_RECEIVED","eventMode":"polling","filterExpression":"(ParentFolders[?ID=='Label_7375217667012996179'])","configuration":"=jsonString:{\"essentialConfiguration\":{\"connectorVersion\":\"1.24.9\",\"executionType\":null,\"scriptRef\":null,\"customFieldsRequestDetails\":null,\"instanceParameters\":{\"connectorKey\":\"uipath-google-gmail\",\"objectName\":\"Message\",\"activityType\":\"CuratedTrigger\",\"version\":\"1.0.0\",\"eventOperation\":\"EMAIL_RECEIVED\",\"eventMode\":\"polling\",\"supportsStreaming\":false},\"objectName\":\"Message\",\"packageVersion\":\"1.0.0\",\"httpMethod\":null,\"path\":null,\"filter\":null},\"optionalConfiguration\":{\"_textBlocks\":[],\"objectActions\":null,\"responseAsFile\":false,\"connectorName\":\"Gmail\",\"agentIdentity\":null,\"maxPageSize\":null,\"jobArguments\":null,\"isAutopilotInvalidConfig\":false,\"additionalHeaders\":null,\"cachedLookupValues\":[],\"cachedBrowserItems\":[[\"ParentFolders_array_sub_ID\",{\"mimeType\":null,\"iconUri\":null,\"fullName\":\"New\",\"isFolder\":true,\"metadata\":[[\"parentReference\",\"AP\"],[\"isFolder\",\"true\"],[\"displayName\",\"New\"],[\"name\",\"AP/New\"],[\"id\",\"Label_7375217667012996179\"],[\"type\",\"user\"],[\"referenceID\",\"ap/new\"]],\"id\":\"Label_7375217667012996179\"}]],\"cachedPropertyMappings\":[],\"primaryKeys\":[],\"objectDisplayName\":\"Normalizedmessage\",\"baseObject\":null,\"eventMode\":[\"polling\"],\"eventOperation\":null,\"language\":\"bc15d384-8cf7-4056-91da-3cb7d8f441a3\",\"hasBreakingChanges\":false,\"debugDisabled\":false,\"hasStaticLeftOperandFilterBuilder\":false,\"isV2TriggerBaseUrl\":false,\"fieldsContainer\":{\"outputTypeDefinition\":\"{\\\"Attachments\\\":{\\\"ID\\\":string;\\\"MIMEType\\\":string;\\\"Name\\\":string;\\\"Size\\\":number}[];\\\"BCC\\\":{\\\"Email\\\":string;\\\"Name\\\":string}[];\\\"Body\\\":string;\\\"CC\\\":{\\\"Email\\\":string;\\\"Name\\\":string}[];\\\"Categories\\\":{\\\"ID\\\":string;\\\"Name\\\":string}[];\\\"From\\\":{\\\"Email\\\":string;\\\"Name\\\":string};\\\"HasAttachments\\\":boolean;\\\"ID\\\":string;\\\"Importance\\\":string;\\\"ParentFolders\\\":{\\\"ID\\\":string;\\\"Name\\\":string}[];\\\"Sensitivity\\\":string;\\\"Subject\\\":string;\\\"ThreadID\\\":string;\\\"To\\\":{\\\"Email\\\":string;\\\"Name\\\":string}[];\\\"Type\\\":string}\",\"outputJsonSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"Attachments[*]\":{\"title\":\"Attachments\",\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/Attachments[*]\"}},\"BCC[*]\":{\"title\":\"Bcc\",\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/BCC[*]\"}},\"CC[*]\":{\"title\":\"Cc\",\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/CC[*]\"}},\"HasAttachments\":{\"title\":\"With attachments only\",\"type\":\"boolean\"},\"Categories[*]\":{\"title\":\"Categories\",\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/Categories[*]\"}},\"To[*]\":{\"title\":\"To\",\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/To[*]\"}},\"From\":{\"title\":\"From\",\"$ref\":\"#/definitions/From\"},\"Subject\":{\"title\":\"Subject\",\"type\":\"string\"},\"ParentFolders[*]\":{\"title\":\"Parent folders\",\"type\":\"array\",\"items\":{\"$ref\":\"#/definitions/ParentFolders[*]\"}},\"Importance\":{\"title\":\"Importance\",\"type\":\"string\"},\"Sensitivity\":{\"title\":\"Sensitivity\",\"type\":\"string\"},\"Type\":{\"title\":\"Type\",\"type\":\"string\"},\"ThreadID\":{\"title\":\"Thread\",\"type\":\"string\"},\"ID\":{\"title\":\"Id\",\"type\":\"string\"},\"Body\":{\"title\":\"Body\",\"type\":\"string\"}},\"definitions\":{\"Attachments[*]\":{\"type\":\"object\",\"properties\":{\"MIMEType\":{\"title\":\"Attachment mime type\",\"type\":\"string\"},\"ID\":{\"title\":\"Attachment ID\",\"type\":\"string\"},\"Name\":{\"title\":\"Attachment name\",\"type\":\"string\"},\"Size\":{\"title\":\"Attachment size\",\"type\":\"integer\"}}},\"BCC[*]\":{\"type\":\"object\",\"properties\":{\"Name\":{\"title\":\"Bcc name\",\"type\":\"string\"},\"Email\":{\"title\":\"Bcc email\",\"type\":\"string\"}}},\"CC[*]\":{\"type\":\"object\",\"properties\":{\"Email\":{\"title\":\"Cc\",\"type\":\"string\"},\"Name\":{\"title\":\"Cc name\",\"type\":\"string\"}}},\"Categories[*]\":{\"type\":\"object\",\"properties\":{\"ID\":{\"title\":\"Category ID\",\"type\":\"string\"},\"Name\":{\"title\":\"Category name\",\"type\":\"string\"}}},\"To[*]\":{\"type\":\"object\",\"properties\":{\"Email\":{\"title\":\"To\",\"type\":\"string\"},\"Name\":{\"title\":\"Recipient name\",\"type\":\"string\"}}},\"From\":{\"type\":\"object\",\"properties\":{\"Email\":{\"title\":\"From\",\"type\":\"string\"},\"Name\":{\"title\":\"Sender name\",\"type\":\"string\"}}},\"ParentFolders[*]\":{\"type\":\"object\",\"properties\":{\"ID\":{\"title\":\"Email folder or label\",\"type\":\"string\"},\"Name\":{\"title\":\"Label\",\"type\":\"string\"}}}}},\"hasFileOutput\":false,\"populateOutputFields\":true,\"inputFields\":[{\"typeScriptDefinition\":null,\"useUrlInput\":false,\"resolvedUrl\":null,\"id\":\"ParentFolders_array_sub_ID\",\"name\":\"ParentFolders[*].ID\",\"displayName\":\"Email folder or label\",\"description\":\"Email folder or label\",\"type\":\"string\",\"primaryKey\":false,\"lookup\":{\"objectName\":\"folder\",\"lookupNames\":[\"displayName\"],\"lookupValue\":\"id\",\"path\":\"/folder\",\"childPath\":\"/folder?parentReference={name}\",\"hydration\":{\"url\":\"/folder/{id}\",\"method\":\"GETBYID\"}},\"design\":{\"displayName\":\"Email folder or label\",\"description\":\"Email folder or label\",\"component\":\"FolderPicker\",\"textBlocks\":null,\"dictionaryWidget\":null,\"selection\":null,\"solutionResourceKind\":null,\"solutionResourceSubTypes\":null,\"exposeAsSubBinding\":true,\"enableURLInput\":null,\"delimiter\":null,\"disableInlineResourceCreation\":null,\"multiline\":null},\"fieldActions\":[],\"searchable\":false,\"searchableJoins\":null,\"required\":true,\"request\":true,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"none\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":true,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String[*]\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":true,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null,\"sampleValue\":null}],\"outputFields\":[{\"typeScriptDefinition\":null,\"useUrlInput\":false,\"resolvedUrl\":null,\"id\":\"Normalizedmessage\",\"name\":\"Normalizedmessage\",\"displayName\":\"Normalizedmessage\",\"description\":\"\",\"type\":\"GeneratedNormalizedMessage_Trigger\",\"sortOrder\":null,\"format\":null,\"mask\":null,\"defaultValue\":null,\"primaryKey\":false,\"lookup\":null,\"enum\":null,\"design\":null,\"fieldActions\":null,\"searchable\":false,\"searchableOperators\":null,\"searchableNames\":null,\"searchableJoins\":null,\"required\":false,\"request\":false,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"output\",\"onCanvas\":null,\"isJitField\":true,\"isFieldActionParent\":false,\"isMainResponseField\":true,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"Object\",\"assemblyQualifiedName\":\"Object\",\"isValueType\":false},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null}],\"jitTypeNeedsRefresh\":false,\"eventFields\":[{\"name\":\"BCC[*].Email\",\"displayName\":\"BCC email\",\"type\":\"string\",\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":true,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String[*]\",\"isValueType\":true}},{\"name\":\"Body\",\"displayName\":\"Body\",\"type\":\"string\",\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true}},{\"name\":\"CC[*].Email\",\"displayName\":\"CC\",\"type\":\"string\",\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":true,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String[*]\",\"isValueType\":true}},{\"name\":\"From.Email\",\"displayName\":\"From\",\"type\":\"string\",\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true}},{\"name\":\"ParentFolders[*].Name\",\"displayName\":\"Label\",\"type\":\"string\",\"reference\":{\"objectName\":\"folder\",\"lookupNames\":[\"displayName\"],\"lookupValue\":\"id\",\"path\":\"/folder\",\"childPath\":\"/folder?parentReference={name}\",\"hydration\":{\"url\":\"/folder/{id}\",\"method\":\"GETBYID\"}},\"design\":{\"component\":\"FolderPicker\"},\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":true,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String[*]\",\"isValueType\":true}},{\"name\":\"Subject\",\"displayName\":\"Subject\",\"type\":\"string\",\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true}},{\"name\":\"ThreadID\",\"displayName\":\"Thread\",\"type\":\"string\",\"reference\":{\"objectName\":\"NormalizedMessage\",\"lookupNames\":[\"Subject\"],\"lookupValue\":\"ThreadID\",\"path\":\"/NormalizedMessage/{ThreadID}\"},\"sampleValue\":null,\"isCuratedEventField\":false,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true}},{\"name\":\"To[*].Email\",\"displayName\":\"To\",\"type\":\"string\",\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"string\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":true,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String[*]\",\"isValueType\":true}},{\"name\":\"HasAttachments\",\"displayName\":\"With attachments only\",\"type\":\"boolean\",\"sampleValue\":null,\"isCuratedEventField\":true,\"nativeType\":\"boolean\",\"order\":1,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"Boolean\",\"assemblyQualifiedName\":\"Boolean\",\"isValueType\":true}}]},\"filterNeedsRefresh\":false,\"filterExpression\":null,\"obsoleteEventFields\":false,\"filterWidget\":null}}","uiPathActivityTypeId":"1d19e4f4-2817-3aeb-b71c-2dafca7b1da2","errorState":{"issues":[]}},"activityMetadata":{"activity":{"type":"Integrated","packageId":113548,"svgIconUrl":"icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg","displayName":"Email Received","assemblyQualifiedName":"UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorTriggerActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null","description":"Triggers when an email is received in your inbox.","category":"Gmail.Triggers","activityColor":"#E56D5C","configuration":{"connectorKey":"uipath-google-gmail","objectName":"Message","activityType":"CuratedTrigger","version":"1.0.0","eventOperation":"EMAIL_RECEIVED","eventMode":"polling","supportsStreaming":false},"uiPathActivityTypeId":"1d19e4f4-2817-3aeb-b71c-2dafca7b1da2","isExperimental":false,"helpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-google-gmail-Email-Received","isEnabled":true,"targetPlatform":"CrossPlatform","isAdvanced":false,"isRestricted":false,"hasWpfOnlyDesigner":false,"tags":["Trigger.Integrated"]},"meta":{"packageName":"UiPath.IntegrationService.Activities","packageVersion":"1.36.0","activityColor":"#E56D5C","packageCategoryDisplayName":"Gmail","displayName":"Email Received","description":"Triggers when an email is received in your inbox.","svgIconUrl":"icons/70091673b4573a26ec5090fa697c3bf61a0bedf4c77a302986b69d53bea30191.svg"}},"inputMetadata":{},"telemetryData":{"connectorKey":"uipath-google-gmail","connectorName":"Gmail","objectName":"Message","objectDisplayName":"Normalizedmessage","primaryKeyName":""},"bindings":[{"resource":"Property","key":"Event_start","value":{"ParentFolders[*].ID":{"defaultValue":"Label_7375217667012996179","isExpression":false}},"activityDisplayName":"Connector","metadata":{"ActivityName":"Connector","BindingsVersion":"2.2","ObjectName":"Message","Operation":"EMAIL_RECEIVED","ParentResourceKey":"EventTrigger.bc15d384-8cf7-4056-91da-3cb7d8f441a3","TriggerCreateParameters":"ParentFolders[*].ID","DebugQueryParameters":"ParentFolders[*].ID"}}]}]]></uipath:input>
+            <uipath:input name="activityConfigurationVersion" type="string" value="v2" />
+          </uipath:context>
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"filters":{"expression":"(ParentFolders[?ID=='Label_7375217667012996179'])"},"queryParams":{"ParentFolders[*].ID":"Label_7375217667012996179"}}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error2" />
+          <uipath:output name="messageId" type="string" source="=js:vars.response?.ID" var="messageId" custom="true" />
+          <uipath:output name="confidenceThreshold" type="double" source="0.7" var="confidenceThreshold" custom="true" />
+        </uipath:event>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_LXvr3Y</bpmn:outgoing>
+      <bpmn:messageEventDefinition />
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_7FmkhG" name="Review bank details">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">action</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Actions.HITL" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bDS6iid8y" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bL2QOBqyG" />
+            <uipath:input name="_label" type="string" value="BankDetailsReview" />
+            <uipath:input name="taskTitle" type="string" value="=js:&#34;Bank account change: &#34; + (vars.vendorName || vars.from)" required="true" />
+            <uipath:input name="assignmentCriteria" type="string" value="SingleUser" />
+            <uipath:input name="recipient" type="json" />
+            <uipath:input name="customAssignees" type="string" />
+            <uipath:input name="priority" type="string" value="Medium" />
+            <uipath:input name="labels" type="string" />
+            <uipath:input name="actionCatalogName" type="string" />
+            <uipath:input name="actionCatalogFolderPath" type="string" />
+            <uipath:input name="enableActionableNotifications" type="boolean" value="false" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"MessageId":{"type":"string"},"ReceivedAt":{"type":"string"},"From":{"type":"string"},"Subject":{"type":"string"},"BodyExcerpt":{"type":"string"},"Summary":{"type":"string"},"RiskSignals":{"type":"string"},"VendorName":{"type":"string"},"VendorNip":{"type":"string"},"CurrentIban":{"type":"string"},"NewIban":{"type":"string"},"IbanValid":{"type":"boolean"},"SenderKnown":{"type":"boolean"},"WhiteListStatus":{"type":"string"},"IbanOnWhiteList":{"type":"string"},"WhiteListRequestId":{"type":"string"},"RiskLevel":{"type":"string"},"RiskReasons":{"type":"string"},"Comment":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="HitlTaskArguments" type="json" target="bodyField"><![CDATA[{"MessageId":"=js:vars.messageId","ReceivedAt":"=js:vars.receivedAt","From":"=js:vars.from","Subject":"=js:vars.subject","BodyExcerpt":"=js:(vars.bodyText ?? \"\").substring(0, 1500)","Summary":"=js:vars.summary","RiskSignals":"=js:(vars.riskSignals ?? []).join(\"; \")","VendorName":"=js:vars.vendorName","VendorNip":"=js:vars.vendorNip","CurrentIban":"=js:vars.currentIban","NewIban":"=js:vars.newIban","IbanValid":"=js:vars.ibanValid","SenderKnown":"=js:vars.senderKnown","WhiteListStatus":"=js:vars.whiteListStatus","IbanOnWhiteList":"=js:vars.ibanOnWhiteList","WhiteListRequestId":"=js:vars.whiteListRequestId","RiskLevel":"=js:vars.riskLevel","RiskReasons":"=js:vars.riskReasons","Comment":null}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="reviewError" originalVar="error" renamed="true" />
+          <uipath:output name="Comment" type="string" source="=Comment" var="reviewComment" originalVar="comment" renamed="true" />
+          <uipath:output name="Action" type="string" source="=Action" var="reviewOutcome" options="[{&#34;value&#34;:&#34;approve&#34;,&#34;label&#34;:&#34;approve&#34;},{&#34;value&#34;:&#34;reject&#34;,&#34;label&#34;:&#34;reject&#34;}]" originalVar="action" renamed="true" />
+          <uipath:output name="hitlTask" type="jsonSchema" source="=hitlTask" var="reviewTask" originalVar="hitlTask" renamed="true" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_k9EzuT</bpmn:incoming>
+      <bpmn:outgoing>edge_jIHL85</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_4d51mk" name="Done">
+      <bpmn:incoming>edge_Activity_tqCUmh-Event_4d51mkgxBQZP</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_0wbJ20" name="Get Mail">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bJyyje8iK" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bloL4E7Z1" />
+            <uipath:input name="_label" type="string" value="MailboxTriage.GetEmail" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"in_MessageId":{"type":"string","title":"in_MessageId"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"in_MessageId":"=js:vars.messageId"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error3" />
+          <uipath:output name="out_FoundNips" type="string" source="=out_FoundNips" var="foundNips" originalVar="outFoundNips" renamed="true" />
+          <uipath:output name="out_FoundIbans" type="string" source="=out_FoundIbans" var="foundIbans" originalVar="outFoundIbans" renamed="true" />
+          <uipath:output name="out_AttachmentNames" type="string" source="=out_AttachmentNames" var="attachmentNames" originalVar="outAttachmentNames" renamed="true" />
+          <uipath:output name="out_BodyText" type="string" source="=out_BodyText" var="bodyText" originalVar="outBodyText" renamed="true" />
+          <uipath:output name="out_ReceivedAt" type="string" source="=out_ReceivedAt" var="receivedAt" originalVar="outReceivedAt" renamed="true" />
+          <uipath:output name="out_Subject" type="string" source="=out_Subject" var="subject" originalVar="outSubject" renamed="true" />
+          <uipath:output name="out_From" type="string" source="=out_From" var="from" originalVar="outFrom" renamed="true" />
+          <uipath:output name="out_AlreadyProcessed" type="boolean" source="=out_AlreadyProcessed" var="alreadyProcessed" originalVar="outAlreadyProcessed" renamed="true" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_LXvr3Y</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_0wbJ20-Gateway_dvfFLXODzEp5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_dvfFLX" name="Already processed?" default="edge_Gateway_dvfFLX-Activity_vtc3gH4wx0dE">
+      <bpmn:incoming>edge_Activity_0wbJ20-Gateway_dvfFLXODzEp5</bpmn:incoming>
+      <bpmn:outgoing>edge_6ZEloS</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_dvfFLX-Activity_vtc3gH4wx0dE</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_IkXFBO" name="Skipped">
+      <bpmn:incoming>edge_6ZEloS</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_vtc3gH" name="Classify email">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bBT6wSPs2" />
+            <uipath:input name="folderPath" type="string" value="=bindings.biMSvNqZ1" />
+            <uipath:input name="_label" type="string" value="MailboxTriageAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"from":{"type":"string","title":"from"},"subject":{"type":"string","title":"subject"},"bodyText":{"type":"string","title":"bodyText"},"attachmentNames":{"type":"string","title":"attachmentNames"},"foundIbans":{"type":"string","title":"foundIbans"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"from":"=js:vars.from","subject":"=js:vars.subject","bodyText":"=js:vars.bodyText","attachmentNames":"=js:vars.attachmentNames","foundIbans":"=js:vars.foundIbans"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="agentError" originalVar="error4" renamed="true" />
+          <uipath:output name="emailClass" type="string" source="=emailClass" var="emailClass" />
+          <uipath:output name="confidence" type="number" source="=confidence" var="confidence" />
+          <uipath:output name="language" type="string" source="=language" var="language" />
+          <uipath:output name="summary" type="string" source="=summary" var="summary" />
+          <uipath:output name="entities" type="jsonSchema" source="=entities" var="entities" />
+          <uipath:output name="riskSignals" type="jsonSchema" subType="string" source="=riskSignals" var="riskSignals" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_dvfFLX-Activity_vtc3gH4wx0dE</bpmn:incoming>
+      <bpmn:outgoing>edge_3vmBUb</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="Event_q4utKQ" attachedToRef="Activity_vtc3gH">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="uipath:Activity" version="v1" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error5" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_Kll58l</bpmn:outgoing>
+      <bpmn:errorEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Activity_tqCUmh" name="Finalize Email">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bwc7OpumL" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bpkG8Q5QO" />
+            <uipath:input name="_label" type="string" value="MailboxTriage.FinalizeEmail" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"in_SavedFileIds":{"type":"string","title":"in_SavedFileIds"},"in_RecheckReference":{"type":"string","title":"in_RecheckReference"},"in_ReviewComment":{"type":"string","title":"in_ReviewComment"},"in_Reviewer":{"type":"string","title":"in_Reviewer"},"in_ReviewOutcome":{"type":"string","title":"in_ReviewOutcome"},"in_RiskReasons":{"type":"string","title":"in_RiskReasons"},"in_RiskLevel":{"type":"string","title":"in_RiskLevel"},"in_RiskSignals":{"type":"string","title":"in_RiskSignals"},"in_Entities":{"type":"string","title":"in_Entities"},"in_Summary":{"type":"string","title":"in_Summary"},"in_Language":{"type":"string","title":"in_Language"},"in_ConfidenceThreshold":{"type":"number","title":"in_ConfidenceThreshold"},"in_Confidence":{"type":"number","title":"in_Confidence"},"in_Class":{"type":"string","title":"in_Class"},"in_FoundIbans":{"type":"string","title":"in_FoundIbans"},"in_Subject":{"type":"string","title":"in_Subject"},"in_From":{"type":"string","title":"in_From"},"in_ReceivedAt":{"type":"string","title":"in_ReceivedAt"},"in_MessageId":{"type":"string","title":"in_MessageId"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"in_SavedFileIds":"=js:vars.savedFileIds ?? \"\"","in_RecheckReference":"=js:vars.recheckReference ?? \"\"","in_ReviewComment":"=js:vars.reviewComment ?? \"\"","in_Reviewer":"=js:vars.reviewTask?.CompletedByUser?.EmailAddress ?? \"\"","in_ReviewOutcome":"=js:vars.reviewOutcome ?? \"\"","in_RiskReasons":"=js:vars.riskReasons ?? \"\"","in_RiskLevel":"=js:vars.riskLevel ?? \"\"","in_RiskSignals":"=js:(vars.riskSignals ?? []).join(\"; \")","in_Entities":"=js:vars.entities ? JSON.stringify(vars.entities) : \"\"","in_Summary":"=js:vars.summary ?? \"\"","in_Language":"=js:vars.language ?? \"\"","in_ConfidenceThreshold":"=js:vars.confidenceThreshold","in_Confidence":"=js:vars.confidence ?? 0","in_Class":"=js:vars.emailClass ?? \"\"","in_FoundIbans":"=js:vars.foundIbans","in_Subject":"=js:vars.subject","in_From":"=js:vars.from","in_ReceivedAt":"=js:vars.receivedAt","in_MessageId":"=js:vars.messageId"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error6" />
+          <uipath:output name="out_Route" type="string" source="=out_Route" var="route" originalVar="outRoute" renamed="true" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Kll58l</bpmn:incoming>
+      <bpmn:incoming>edge_NeMWgM</bpmn:incoming>
+      <bpmn:incoming>edge_MQeg1T</bpmn:incoming>
+      <bpmn:incoming>edge_XAzxij</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_tqCUmh-Event_4d51mkgxBQZP</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_EB5a1F" name="Bank details involved?" default="edge_BOwLi8">
+      <bpmn:incoming>edge_3vmBUb</bpmn:incoming>
+      <bpmn:outgoing>edge_Gateway_EB5a1F-Activity_aAqpOz7lQJlD</bpmn:outgoing>
+      <bpmn:outgoing>edge_BOwLi8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_aAqpOz" name="Check bank details">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bU8qTJVVo" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b6nWs4i73" />
+            <uipath:input name="_label" type="string" value="MailboxTriage.CheckBankDetails" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"in_AgentNip":{"type":"string","title":"in_AgentNip"},"in_AgentIban":{"type":"string","title":"in_AgentIban"},"in_FoundIbans":{"type":"string","title":"in_FoundIbans"},"in_From":{"type":"string","title":"in_From"},"in_MessageId":{"type":"string","title":"in_MessageId"},"in_AgentVendorName":{"type":"string","title":"in_AgentVendorName"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"in_AgentNip":"=js:vars.entities?.vendorNip ?? \"\"","in_AgentIban":"=js:vars.entities?.newIban ?? \"\"","in_FoundIbans":"=js:vars.foundIbans","in_From":"=js:vars.from","in_MessageId":"=js:vars.messageId","in_AgentVendorName":"=js:vars.entities?.vendorName ?? \"\""}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error7" />
+          <uipath:output name="out_RiskReasons" type="string" source="=out_RiskReasons" var="riskReasons" originalVar="outRiskReasons" renamed="true" />
+          <uipath:output name="out_RiskLevel" type="string" source="=out_RiskLevel" var="riskLevel" originalVar="outRiskLevel" renamed="true" />
+          <uipath:output name="out_WhiteListRequestId" type="string" source="=out_WhiteListRequestId" var="whiteListRequestId" originalVar="outWhiteListRequestId" renamed="true" />
+          <uipath:output name="out_IbanOnWhiteList" type="string" source="=out_IbanOnWhiteList" var="ibanOnWhiteList" originalVar="outIbanOnWhiteList" renamed="true" />
+          <uipath:output name="out_WhiteListStatus" type="string" source="=out_WhiteListStatus" var="whiteListStatus" originalVar="outWhiteListStatus" renamed="true" />
+          <uipath:output name="out_NewIban" type="string" source="=out_NewIban" var="newIban" originalVar="outNewIban" renamed="true" />
+          <uipath:output name="out_VendorNip" type="string" source="=out_VendorNip" var="vendorNip" originalVar="outVendorNip" renamed="true" />
+          <uipath:output name="out_CurrentIban" type="string" source="=out_CurrentIban" var="currentIban" originalVar="outCurrentIban" renamed="true" />
+          <uipath:output name="out_VendorName" type="string" source="=out_VendorName" var="vendorName" originalVar="outVendorName" renamed="true" />
+          <uipath:output name="out_VendorId" type="string" source="=out_VendorId" var="vendorId" originalVar="outVendorId" renamed="true" />
+          <uipath:output name="out_SenderKnown" type="boolean" source="=out_SenderKnown" var="senderKnown" originalVar="outSenderKnown" renamed="true" />
+          <uipath:output name="out_IbanKnown" type="boolean" source="=out_IbanKnown" var="ibanKnown" originalVar="outIbanKnown" renamed="true" />
+          <uipath:output name="out_IbanValid" type="boolean" source="=out_IbanValid" var="ibanValid" originalVar="outIbanValid" renamed="true" />
+          <uipath:output name="out_VendorFound" type="boolean" source="=out_VendorFound" var="vendorFound" originalVar="outVendorFound" renamed="true" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_EB5a1F-Activity_aAqpOz7lQJlD</bpmn:incoming>
+      <bpmn:outgoing>edge_NIMXGV</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_x2EfQt" name="Need Review ?" default="edge_bfW19N">
+      <bpmn:incoming>edge_NIMXGV</bpmn:incoming>
+      <bpmn:outgoing>edge_k9EzuT</bpmn:outgoing>
+      <bpmn:outgoing>edge_bfW19N</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_jIy4Du" name="Decision" default="edge_NeMWgM">
+      <bpmn:incoming>edge_jIHL85</bpmn:incoming>
+      <bpmn:outgoing>edge_Jqbesw</bpmn:outgoing>
+      <bpmn:outgoing>edge_NeMWgM</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_XSuYSg" name="Create vendor recheck">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bqluV6pdj" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bRTnUhmKt" />
+            <uipath:input name="_label" type="string" value="MailboxTriage.CreateVendorRecheck" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"in_NewIban":{"type":"string","title":"in_NewIban"},"in_VendorId":{"type":"string","title":"in_VendorId"},"in_ApprovedAt":{"type":"string","title":"in_ApprovedAt"},"in_ReviewerEmail":{"type":"string","title":"in_ReviewerEmail"},"in_MessageId":{"type":"string","title":"in_MessageId"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"in_NewIban":"=js:vars.newIban","in_VendorId":"=js:vars.vendorId","in_ApprovedAt":"=js:new Date(vars.reviewTask?.CompletionTime).toLocaleString(\"sv-SE\", { timeZone: \"Europe/Warsaw\" })","in_ReviewerEmail":"=js:vars.reviewTask?.CompletedByUser?.EmailAddress ?? \"\"","in_MessageId":"=js:vars.messageId"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error8" />
+          <uipath:output name="out_Reference" type="string" source="=out_Reference" var="recheckReference" originalVar="outReference" renamed="true" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Jqbesw</bpmn:incoming>
+      <bpmn:outgoing>edge_QeORtn</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_3RSnhc" name="Route by Class" default="edge_MQeg1T">
+      <bpmn:incoming>edge_BOwLi8</bpmn:incoming>
+      <bpmn:incoming>edge_bfW19N</bpmn:incoming>
+      <bpmn:incoming>edge_QeORtn</bpmn:incoming>
+      <bpmn:outgoing>edge_tLtHHS</bpmn:outgoing>
+      <bpmn:outgoing>edge_MQeg1T</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_SCtw5I" name="Save invoice attachments">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b8bqljCG5" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bXUnS5n17" />
+            <uipath:input name="_label" type="string" value="MailboxTriage.SaveInvoiceAttachments" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"in_MessageId":{"type":"string","title":"in_MessageId"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"in_MessageId":"=js:vars.messageId"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error9" />
+          <uipath:output name="out_SavedCount" type="integer" source="=out_SavedCount" var="savedCount" originalVar="outSavedCount" renamed="true" />
+          <uipath:output name="out_SavedFileIds" type="string" source="=out_SavedFileIds" var="savedFileIds" originalVar="outSavedFileIds" renamed="true" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_tLtHHS</bpmn:incoming>
+      <bpmn:outgoing>edge_XAzxij</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="edge_Activity_0wbJ20-Gateway_dvfFLXODzEp5" sourceRef="Activity_0wbJ20" targetRef="Gateway_dvfFLX" />
+    <bpmn:sequenceFlow id="edge_6ZEloS" name="Yes" sourceRef="Gateway_dvfFLX" targetRef="Event_IkXFBO">
+      <bpmn:documentation>Yes
+</bpmn:documentation>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.alreadyProcessed == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_dvfFLX-Activity_vtc3gH4wx0dE" name="no" sourceRef="Gateway_dvfFLX" targetRef="Activity_vtc3gH" />
+    <bpmn:sequenceFlow id="edge_Activity_tqCUmh-Event_4d51mkgxBQZP" sourceRef="Activity_tqCUmh" targetRef="Event_4d51mk" />
+    <bpmn:sequenceFlow id="edge_LXvr3Y" sourceRef="Event_start" targetRef="Activity_0wbJ20" />
+    <bpmn:sequenceFlow id="edge_Kll58l" sourceRef="Event_q4utKQ" targetRef="Activity_tqCUmh" />
+    <bpmn:sequenceFlow id="edge_3vmBUb" sourceRef="Activity_vtc3gH" targetRef="Gateway_EB5a1F" />
+    <bpmn:sequenceFlow id="edge_Gateway_EB5a1F-Activity_aAqpOz7lQJlD" name="yes" sourceRef="Gateway_EB5a1F" targetRef="Activity_aAqpOz">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.emailClass == "BankDetailsChange" || vars.foundIbans != ""</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_NIMXGV" sourceRef="Activity_aAqpOz" targetRef="Gateway_x2EfQt" />
+    <bpmn:sequenceFlow id="edge_k9EzuT" name="yes" sourceRef="Gateway_x2EfQt" targetRef="Activity_7FmkhG">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.emailClass == "BankDetailsChange" || vars.ibanKnown == false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_jIHL85" sourceRef="Activity_7FmkhG" targetRef="Gateway_jIy4Du" />
+    <bpmn:sequenceFlow id="edge_Jqbesw" name="Approve" sourceRef="Gateway_jIy4Du" targetRef="Activity_XSuYSg">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.reviewOutcome == "approve" &amp;&amp; vars.vendorId != "" &amp;&amp; vars.newIban != ""</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_NeMWgM" name="Reject" sourceRef="Gateway_jIy4Du" targetRef="Activity_tqCUmh" />
+    <bpmn:sequenceFlow id="edge_BOwLi8" name="no" sourceRef="Gateway_EB5a1F" targetRef="Gateway_3RSnhc" />
+    <bpmn:sequenceFlow id="edge_bfW19N" name="no" sourceRef="Gateway_x2EfQt" targetRef="Gateway_3RSnhc" />
+    <bpmn:sequenceFlow id="edge_QeORtn" sourceRef="Activity_XSuYSg" targetRef="Gateway_3RSnhc" />
+    <bpmn:sequenceFlow id="edge_tLtHHS" name="Invoice" sourceRef="Gateway_3RSnhc" targetRef="Activity_SCtw5I">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.emailClass == "Invoice" &amp;&amp; vars.confidence &gt;= vars.confidenceThreshold</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_MQeg1T" name="default" sourceRef="Gateway_3RSnhc" targetRef="Activity_tqCUmh" />
+    <bpmn:sequenceFlow id="edge_XAzxij" sourceRef="Activity_SCtw5I" targetRef="Activity_tqCUmh" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_k9EzuT" bpmnElement="edge_k9EzuT">
+        <di:waypoint x="144" y="681" />
+        <di:waypoint x="144" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_7FmkhG" bpmnElement="Activity_7FmkhG">
+        <dc:Bounds x="94" y="760" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="94" y="845" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_tqCUmh-Event_4d51mkgxBQZP" bpmnElement="edge_Activity_tqCUmh-Event_4d51mkgxBQZP">
+        <di:waypoint x="928" y="552" />
+        <di:waypoint x="928" y="638" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Event_4d51mk" bpmnElement="Event_4d51mk">
+        <dc:Bounds x="910" y="638" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="910" y="679" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Event_start" bpmnElement="Event_start">
+        <dc:Bounds x="286" y="46" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="286" y="87" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_6ZEloS" bpmnElement="edge_6ZEloS">
+        <di:waypoint x="505" y="176" />
+        <di:waypoint x="814" y="176" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Event_IkXFBO" bpmnElement="Event_IkXFBO">
+        <dc:Bounds x="814" y="158" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="814" y="199" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_LXvr3Y" bpmnElement="edge_LXvr3Y">
+        <di:waypoint x="322" y="64" />
+        <di:waypoint x="430" y="64" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_0wbJ20" bpmnElement="Activity_0wbJ20">
+        <dc:Bounds x="430" y="24" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="430" y="109" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_0wbJ20-Gateway_dvfFLXODzEp5" bpmnElement="edge_Activity_0wbJ20-Gateway_dvfFLXODzEp5">
+        <di:waypoint x="480" y="104" />
+        <di:waypoint x="480" y="151" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Gateway_dvfFLX" bpmnElement="Gateway_dvfFLX">
+        <dc:Bounds x="455" y="151" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="455" y="206" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_3vmBUb" bpmnElement="edge_3vmBUb">
+        <di:waypoint x="320" y="344" />
+        <di:waypoint x="320" y="367.5" />
+        <di:waypoint x="144" y="367.5" />
+        <di:waypoint x="144" y="391" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Gateway_EB5a1F" bpmnElement="Gateway_EB5a1F">
+        <dc:Bounds x="119" y="391" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="119" y="446" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_dvfFLX-Activity_vtc3gH4wx0dE" bpmnElement="edge_Gateway_dvfFLX-Activity_vtc3gH4wx0dE">
+        <di:waypoint x="480" y="201" />
+        <di:waypoint x="480" y="232.5" />
+        <di:waypoint x="320" y="232.5" />
+        <di:waypoint x="320" y="264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_vtc3gH" bpmnElement="Activity_vtc3gH">
+        <dc:Bounds x="270" y="264" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="270" y="349" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Event_q4utKQ" bpmnElement="Event_q4utKQ">
+        <dc:Bounds x="352" y="286" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="352" y="327" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_MQeg1T" bpmnElement="edge_MQeg1T">
+        <di:waypoint x="569" y="800" />
+        <di:waypoint x="589" y="800" />
+        <di:waypoint x="589" y="452" />
+        <di:waypoint x="928" y="452" />
+        <di:waypoint x="928" y="472" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_aAqpOz" bpmnElement="Activity_aAqpOz">
+        <dc:Bounds x="94" y="504" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="94" y="589" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_EB5a1F-Activity_aAqpOz7lQJlD" bpmnElement="edge_Gateway_EB5a1F-Activity_aAqpOz7lQJlD">
+        <di:waypoint x="144" y="441" />
+        <di:waypoint x="144" y="504" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_SCtw5I" bpmnElement="Activity_SCtw5I">
+        <dc:Bounds x="638" y="872" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="638" y="957" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_tLtHHS" bpmnElement="edge_tLtHHS">
+        <di:waypoint x="544" y="825" />
+        <di:waypoint x="544" y="912" />
+        <di:waypoint x="638" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_XSuYSg" bpmnElement="Activity_XSuYSg">
+        <dc:Bounds x="366" y="760" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="366" y="845" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_NIMXGV" bpmnElement="edge_NIMXGV">
+        <di:waypoint x="144" y="584" />
+        <di:waypoint x="144" y="631" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Gateway_x2EfQt" bpmnElement="Gateway_x2EfQt">
+        <dc:Bounds x="119" y="631" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="119" y="686" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Jqbesw" bpmnElement="edge_Jqbesw">
+        <di:waypoint x="281" y="800" />
+        <di:waypoint x="366" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_NeMWgM" bpmnElement="edge_NeMWgM">
+        <di:waypoint x="256" y="775" />
+        <di:waypoint x="256" y="452" />
+        <di:waypoint x="928" y="452" />
+        <di:waypoint x="928" y="472" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_jIHL85" bpmnElement="edge_jIHL85">
+        <di:waypoint x="194" y="800" />
+        <di:waypoint x="231" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Gateway_jIy4Du" bpmnElement="Gateway_jIy4Du">
+        <dc:Bounds x="231" y="775" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="231" y="830" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_BOwLi8" bpmnElement="edge_BOwLi8">
+        <di:waypoint x="169" y="416" />
+        <di:waypoint x="544" y="416" />
+        <di:waypoint x="544" y="775" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_bfW19N" bpmnElement="edge_bfW19N">
+        <di:waypoint x="169" y="656" />
+        <di:waypoint x="544" y="656" />
+        <di:waypoint x="544" y="775" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Kll58l" bpmnElement="edge_Kll58l">
+        <di:waypoint x="388" y="304" />
+        <di:waypoint x="928" y="304" />
+        <di:waypoint x="928" y="472" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_XAzxij" bpmnElement="edge_XAzxij">
+        <di:waypoint x="738" y="912" />
+        <di:waypoint x="758" y="912" />
+        <di:waypoint x="758" y="452" />
+        <di:waypoint x="928" y="452" />
+        <di:waypoint x="928" y="472" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_tqCUmh" bpmnElement="Activity_tqCUmh">
+        <dc:Bounds x="878" y="472" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="878" y="557" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_QeORtn" bpmnElement="edge_QeORtn">
+        <di:waypoint x="466" y="800" />
+        <di:waypoint x="519" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Gateway_3RSnhc" bpmnElement="Gateway_3RSnhc">
+        <dc:Bounds x="519" y="775" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="519" y="830" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
