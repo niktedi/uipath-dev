@@ -177,7 +177,7 @@
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GetEmail" sap:VirtualizedContainerService.HintSize="778,6248" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GetEmail" sap:VirtualizedContainerService.HintSize="734.8000000000001,6248" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="triageLogSheetId" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_TriageLog" />
@@ -640,7 +640,7 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String">
-                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">@"\b(?:PL ?\d{2}(?: ?\d{4}){6}|[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?\d{1,3})?|\d{2}(?: ?\d{4}){6})\b"</CSharpValue>
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_66">@"\b(?:PL\s?\d{2}(?:\s?\d{4}){6}|[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){2,7}(?:\s?\d{1,3})?|\d{2}(?:\s?\d{4}){6})\b"</CSharpValue>
                     </InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
@@ -652,7 +652,7 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="scg:List(x:String)">
-                      <CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_44">Regex.Matches(searchText, ibanPattern).Cast&lt;Match&gt;().Select(m =&gt; m.Value).ToList()</CSharpValue>
+                      <CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_67">Regex.Matches(searchText, ibanPattern).Cast&lt;Match&gt;().Select(m =&gt; Regex.Replace(m.Value, @"\s+", "")).ToList()</CSharpValue>
                     </InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>

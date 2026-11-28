@@ -43,6 +43,69 @@
       }
     },
     {
+      "activityDisplayName": "Add Queue Item",
+      "activityId": "AddQueueItem_1",
+      "resource": "queue",
+      "key": "uipath-dev.VV_VerificationQueue",
+      "id": "queueuipath-dev.VV_VerificationQueueuipath-devFalseVV_VerificationQueueFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "uipath-dev",
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "VV_VerificationQueue",
+          "isExpression": false,
+          "displayName": "Queue name"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Get Asset",
+      "activityId": "GetRobotAsset_1",
+      "resource": "asset",
+      "key": "uipath-dev.MT_TriageLogSheetId",
+      "id": "assetuipath-dev.MT_TriageLogSheetIduipath-devFalseMT_TriageLogSheetIdFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "uipath-dev",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "MT_TriageLogSheetId",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "SheetsUpsertByKey",
+      "activityId": "SheetsUpsertByKey_1",
+      "resource": "Connection",
+      "key": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2SheetsUpsertByKey",
+      "id": "Connection9fa4a06e-cd40-4b26-adfe-8673ffea53c2SheetsUpsertByKey9fa4a06e-cd40-4b26-adfe-8673ffea53c2False",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2",
+          "isExpression": false,
+          "displayName": "uipath-google-sheets"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "UseConnectionService": "True",
+        "Connector": "uipath-google-sheets",
+        "CompilerActivityId": "WriteRangeConnections_1",
+        "CompilerActivityDisplayName": "Write Range"
+      }
+    },
+    {
       "activityDisplayName": "Get Email by ID",
       "activityId": "GetEmailByIdConnections_1",
       "resource": "Connection",
@@ -66,20 +129,40 @@
       "activityDisplayName": "Get Asset",
       "activityId": "GetRobotAsset_1",
       "resource": "asset",
-      "key": "uipath-dev.MT_TriageLogSheetId",
-      "id": "assetuipath-dev.MT_TriageLogSheetIduipath-devFalseMT_TriageLogSheetIdFalse",
+      "key": "uipath-dev.MT_InvoiceInboxFolderId",
+      "id": "assetuipath-dev.MT_InvoiceInboxFolderIduipath-devFalseMT_InvoiceInboxFolderIdFalse",
       "value": {
         "folderPath": {
           "defaultValue": "uipath-dev",
           "isExpression": false
         },
         "name": {
-          "defaultValue": "MT_TriageLogSheetId",
+          "defaultValue": "MT_InvoiceInboxFolderId",
           "isExpression": false
         }
       },
       "metadata": {
         "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Upload to AP Inbox",
+      "activityId": "UploadFilesConnections_1",
+      "resource": "Connection",
+      "key": "05f29d7f-f635-477a-8b94-00df1ac3ac24",
+      "id": "Connection05f29d7f-f635-477a-8b94-00df1ac3ac2405f29d7f-f635-477a-8b94-00df1ac3ac24False",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "05f29d7f-f635-477a-8b94-00df1ac3ac24",
+          "isExpression": false,
+          "displayName": "Connection",
+          "description": "The connection to be used"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "Connector": "uipath-google-drive",
+        "UseConnectionService": "True"
       }
     },
     {
@@ -108,6 +191,28 @@
         "ObjectName": "NormalizedMessage",
         "DisplayLabel": "ParentFolders[*].Name",
         "ParentResourceKey": "Connection.bc15d384-8cf7-4056-91da-3cb7d8f441a3"
+      }
+    },
+    {
+      "activityDisplayName": "Get Transaction Item",
+      "activityId": "GetQueueItem_1",
+      "resource": "queue",
+      "key": "uipath-dev.tmpqueue",
+      "id": "queueuipath-dev.tmpqueueuipath-devFalsetmpqueueFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "uipath-dev",
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "tmpqueue",
+          "isExpression": false,
+          "displayName": "Queue name"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
       }
     }
   ]

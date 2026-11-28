@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="FinalizeEmail" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="FinalizeEmail" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uc="clr-namespace:UipathDev_Shared.Common;assembly=UipathDev.Shared" xmlns:ug="clr-namespace:UipathDev_Shared.Google;assembly=UipathDev.Shared" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugage="clr-namespace:UiPath.GSuite.Activities.Gmail.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugm="clr-namespace:UiPath.GSuite.Models;assembly=UiPath.GSuite" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_Route" Type="OutArgument(x:String)" />
     <x:Property Name="in_SavedFileIds" Type="InArgument(x:String)" />
@@ -49,6 +49,51 @@
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.GSuite.Models</x:String>
+      <x:String>UiPath.Shared.Api.Google.Gmail.Contracts</x:String>
+      <x:String>UiPath.Shared.Api.Google.Gmail.Models</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Activities.System.Orchestrator.Bindings.Contracts</x:String>
+      <x:String>UipathDev_Shared.Google</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.GSuite.Activities.Drive.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.GSuite.Drive.Models</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.GSuite.Activities.Sheets.Enums</x:String>
+      <x:String>UiPath.GSuite.Activities.Models</x:String>
+      <x:String>UiPath.GSuite.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>Google</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Http</x:String>
+      <x:String>System.Threading.Tasks</x:String>
+      <x:String>UiPath.GSuite.Activities.Gmail.Enums</x:String>
+      <x:String>UiPath.Productivity.Activities.Contracts</x:String>
+      <x:String>UiPath.GSuite</x:String>
+      <x:String>UipathDev_Shared.Common</x:String>
+      <x:String>UiPath.Sdk.Activities.Design.ViewModels</x:String>
+      <x:String>UiPath.Sdk.Activities.Design.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Web.Activities.ViewModels</x:String>
+      <x:String>UiPath.Web.Activities.ViewModels.Models</x:String>
+      <x:String>UiPath.Web.Activities.RulesLibrary</x:String>
+      <x:String>UiPath.Activities.Presentation.Editors</x:String>
+      <x:String>UiPath.Web.Activities.Design</x:String>
+      <x:String>UiPath.Web.Activities.Design.ViewModel</x:String>
+      <x:String>UiPath.Web.Activities.Design.Utils</x:String>
+      <x:String>UiPath.Web.Activities.Design.REST</x:String>
+      <x:String>UiPath.Web.Activities.Design.Properties</x:String>
+      <x:String>UiPath.Web.Activities.Design.Converters</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>UiPath.GSuite.Sheets.Enums</x:String>
+      <x:String>UiPath.GSuite.Sheets.Models</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -77,13 +122,345 @@
       <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
       <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
       <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UipathDev.Shared_Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>UipathDev.Shared</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>Google.Apis.Core</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.Net.Http.WinHttpHandler</AssemblyReference>
+      <AssemblyReference>System.Threading.Tasks.Parallel</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.RulesLibrary</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.Design</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="FinalizeEmail" sap:VirtualizedContainerService.HintSize="784,418.05666666666673" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="FinalizeEmail" sap:VirtualizedContainerService.HintSize="734.8000000000001,3688.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:String[]" Name="labelsToAdd" />
+      <Variable x:TypeArguments="ugm:GmailMessage" Name="email" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Row" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_TriageLog" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="values" />
+      <Variable x:TypeArguments="x:String" Name="triageLogSheetId" />
+      <Variable x:TypeArguments="x:String" Name="processedAt" />
+      <Variable x:TypeArguments="x:String" Name="reviewOutcome" />
+      <Variable x:TypeArguments="x:String" Name="emailClass" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <ui:MultipleAssign DisplayName="Initialize and normalize" sap:VirtualizedContainerService.HintSize="478.4,212" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">out_Route</CSharpReference>
+              </OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">emailClass</CSharpReference>
+              </OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">(in_Class ?? "").Trim()</CSharpValue>
+              </InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">
+                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">reviewOutcome</CSharpReference>
+              </OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">
+                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">(in_ReviewOutcome ?? "").Trim().ToLowerInvariant()</CSharpValue>
+              </InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <If DisplayName="If message id is missing" sap:VirtualizedContainerService.HintSize="478.4,368.8" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">string.IsNullOrWhiteSpace(in_MessageId)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">new ArgumentException("FinalizeEmail: in_MessageId is required")</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <Assign DisplayName="Choose route" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">out_Route</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5" xml:space="preserve">reviewOutcome != "" ? "BankDetailsReview"
+: (in_SavedFileIds ?? "").Trim() != "" ? "Invoice"
+: emailClass == "" || emailClass == "Other" || in_Confidence &lt; in_ConfidenceThreshold ? "NeedsHuman"
+: "LabelOnly"</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set processed time" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">processedAt</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "Central European Standard Time").ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="MT_TriageLogSheetId" CacheStrategy="None" DisplayName="Get Asset" FolderPath="uipath-dev" sap:VirtualizedContainerService.HintSize="478.4,175.2" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
+      <ui:GetRobotAsset.Value>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_12">triageLogSheetId</CSharpReference>
+        </OutArgument>
+      </ui:GetRobotAsset.Value>
+    </ui:GetRobotAsset>
+    <ug:SheetsReadTable out_RowCount="{x:Null}" sap:VirtualizedContainerService.HintSize="478.4,444.8" sap2010:WorkflowViewState.IdRef="SheetsReadTable_1" Read_Range="9fa4a06e-cd40-4b26-adfe-8673ffea53c2" in_HasHeaders="True" in_SheetName="TriageLog">
+      <ug:SheetsReadTable.in_Range>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ug:SheetsReadTable.in_Range>
+      <ug:SheetsReadTable.in_SpreadsheetId>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">triageLogSheetId</CSharpValue>
+        </InArgument>
+      </ug:SheetsReadTable.in_SpreadsheetId>
+      <ug:SheetsReadTable.out_Data>
+        <OutArgument x:TypeArguments="sd:DataTable">
+          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_13">dt_TriageLog</CSharpReference>
+        </OutArgument>
+      </ug:SheetsReadTable.out_Data>
+    </ug:SheetsReadTable>
+    <Assign DisplayName="Build log values" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+          <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">values</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7" xml:space="preserve">new Dictionary&lt;string, object&gt; {
+  { "MessageId", in_MessageId.Trim() },
+  { "ReceivedAt", in_ReceivedAt ?? "" },
+  { "From", in_From ?? "" },
+  { "Subject", in_Subject ?? "" },
+  { "Class", emailClass },
+  { "Confidence", emailClass == "" ? "" : in_Confidence.ToString("0.00", CultureInfo.InvariantCulture) },
+  { "Language", in_Language ?? "" },
+  { "Summary", in_Summary ?? "" },
+  { "ExtractedEntities", in_Entities ?? "" },
+  { "RiskSignals", in_RiskSignals ?? "" },
+  { "FoundIbans", in_FoundIbans ?? "" },
+  { "RiskLevel", in_RiskLevel ?? "" },
+  { "RiskReasons", in_RiskReasons ?? "" },
+  { "Route", out_Route },
+  { "HumanDecision", reviewOutcome },
+  { "Reviewer", in_Reviewer ?? "" },
+  { "ReviewComment", in_ReviewComment ?? "" },
+  { "RecheckReference", in_RecheckReference ?? "" },
+  { "SavedFileIds", in_SavedFileIds ?? "" },
+  { "ProcessedAt", processedAt } }</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Prepare row table" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">
+          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">dt_Row</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">dt_TriageLog.Clone()</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:AddDataRow DataRow="{x:Null}" DisplayName="Add log row" sap:VirtualizedContainerService.HintSize="478.4,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+      <ui:AddDataRow.ArrayRow>
+        <InArgument x:TypeArguments="s:Object[]">
+          <CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">dt_Row.Columns.Cast&lt;DataColumn&gt;().Select(c =&gt; values[c.ColumnName]).ToArray()</CSharpValue>
+        </InArgument>
+      </ui:AddDataRow.ArrayRow>
+      <ui:AddDataRow.DataTable>
+        <InOutArgument x:TypeArguments="sd:DataTable">
+          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_8">dt_Row</CSharpReference>
+        </InOutArgument>
+      </ui:AddDataRow.DataTable>
+    </ui:AddDataRow>
+    <ug:SheetsUpsertByKey out_RowsInserted="{x:Null}" out_RowsUpdated="{x:Null}" sap:VirtualizedContainerService.HintSize="478.4,444.8" sap2010:WorkflowViewState.IdRef="SheetsUpsertByKey_1" Write_Range="9fa4a06e-cd40-4b26-adfe-8673ffea53c2" in_KeyColumn="MessageId" in_SheetName="TriageLog">
+      <ug:SheetsUpsertByKey.in_Data>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">dt_Row</CSharpValue>
+        </InArgument>
+      </ug:SheetsUpsertByKey.in_Data>
+      <ug:SheetsUpsertByKey.in_SpreadsheetId>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_19">triageLogSheetId</CSharpValue>
+        </InArgument>
+      </ug:SheetsUpsertByKey.in_SpreadsheetId>
+    </ug:SheetsUpsertByKey>
+    <uga:GetEmailByIdConnections ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" AuthScopesInvalid="False" ConnectionId="bc15d384-8cf7-4056-91da-3cb7d8f441a3" DisplayName="Get Email by ID" sap:VirtualizedContainerService.HintSize="478.4,184.8" sap2010:WorkflowViewState.IdRef="GetEmailByIdConnections_1" IncludeAttachmentsMode="None" UseConnectionService="True">
+      <uga:GetEmailByIdConnections.EmailId>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">in_MessageId</CSharpValue>
+        </InArgument>
+      </uga:GetEmailByIdConnections.EmailId>
+      <uga:GetEmailByIdConnections.Result>
+        <OutArgument x:TypeArguments="ugm:GmailMessage">
+          <CSharpReference x:TypeArguments="ugm:GmailMessage" sap2010:WorkflowViewState.IdRef="CSharpReference`1_11">email</CSharpReference>
+        </OutArgument>
+      </uga:GetEmailByIdConnections.Result>
+    </uga:GetEmailByIdConnections>
+    <Assign DisplayName="Choose labels" sap:VirtualizedContainerService.HintSize="478.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="s:String[]">
+          <CSharpReference x:TypeArguments="s:String[]" sap2010:WorkflowViewState.IdRef="CSharpReference`1_9">labelsToAdd</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="s:String[]">
+          <CSharpValue x:TypeArguments="s:String[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12" xml:space="preserve">new[] {
+  emailClass != "" ? "AP/" + emailClass : "",
+  out_Route == "NeedsHuman" ? "AP/Needs-human" : "",
+  reviewOutcome == "reject" ? "AP/Rejected" : "",
+  "AP/Processed" }.Where(l =&gt; l != "").ToArray()</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <uga:ApplyEmailLabelsConnections ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" SelectedLabels="{x:Null}" AllLabels="W3siSWQiOiJMYWJlbF8xNTQ5MjgwMzM2MDc4MTU4NTk0IiwiTmFtZSI6IkFQXC9WZW5kb3JRdWVzdGlvbiIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzM0NzQwMjY1MzA3MDI3MTIxNiIsIk5hbWUiOiJBUFwvT3RoZXIiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF8zNDg0MTY0MTgyMTM1NzI0NjEzIiwiTmFtZSI6IkFQIiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfMzgwNTk3OTA4NTQxNzkyNjIxNiIsIk5hbWUiOiJBUFwvSW52b2ljZSIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzUyNTIyOTMyOTcxMjYxOTk0MzkiLCJOYW1lIjoiQVBcL05lZWRzLWh1bWFuIiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfNzM3NTIxNzY2NzAxMjk5NjE3OSIsIk5hbWUiOiJBUFwvTmV3IiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfODQ4MTQ2OTM0ODAyNjY3ODg1MCIsIk5hbWUiOiJBUFwvQmFua0RldGFpbHNDaGFuZ2UiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF84NjQ5ODgyNTMyMDk1MTMxODk4IiwiTmFtZSI6IkFQXC9QYXltZW50UmVtaW5kZXIiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF84Njg1Njc0MzM2NjUzNDQ5NTA1IiwiTmFtZSI6IkFQXC9SZWplY3RlZCIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzg4NDQ1NDM3ODQ0NzI1ODg1MDIiLCJOYW1lIjoiQVBcL1Byb2Nlc3NlZCIsIlR5cGUiOiJ1c2VyIn1d" AuthScopesInvalid="False" ConnectionId="bc15d384-8cf7-4056-91da-3cb7d8f441a3" DisplayName="Apply Gmail Labels" sap:VirtualizedContainerService.HintSize="478.4,236.8" sap2010:WorkflowViewState.IdRef="ApplyEmailLabelsConnections_1" LabelSelectionMode="Variable" UseConnectionService="True">
+      <uga:ApplyEmailLabelsConnections.Email>
+        <InArgument x:TypeArguments="ugm:GmailMessage">
+          <CSharpValue x:TypeArguments="ugm:GmailMessage" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">email</CSharpValue>
+        </InArgument>
+      </uga:ApplyEmailLabelsConnections.Email>
+      <uga:ApplyEmailLabelsConnections.ManualEntrySelectedLabels>
+        <InArgument x:TypeArguments="scg:IEnumerable(x:String)">
+          <CSharpValue x:TypeArguments="scg:IEnumerable(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">labelsToAdd</CSharpValue>
+        </InArgument>
+      </uga:ApplyEmailLabelsConnections.ManualEntrySelectedLabels>
+      <uga:ApplyEmailLabelsConnections.SelectedLabelsBackup>
+        <usau:BackupSlot x:TypeArguments="ugage:LabelInputMode" StoredValue="Variable">
+          <usau:BackupSlot.BackupValues>
+            <scg:List x:TypeArguments="x:Object" x:Key="MultiSelect" Capacity="1">
+              <x:Null />
+            </scg:List>
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </uga:ApplyEmailLabelsConnections.SelectedLabelsBackup>
+    </uga:ApplyEmailLabelsConnections>
+    <uga:RemoveEmailLabelsConnections ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" SelectedLabels="{x:Null}" AllLabels="W3siSWQiOiJMYWJlbF8xNTQ5MjgwMzM2MDc4MTU4NTk0IiwiTmFtZSI6IkFQXC9WZW5kb3JRdWVzdGlvbiIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzM0NzQwMjY1MzA3MDI3MTIxNiIsIk5hbWUiOiJBUFwvT3RoZXIiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF8zNDg0MTY0MTgyMTM1NzI0NjEzIiwiTmFtZSI6IkFQIiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfMzgwNTk3OTA4NTQxNzkyNjIxNiIsIk5hbWUiOiJBUFwvSW52b2ljZSIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzUyNTIyOTMyOTcxMjYxOTk0MzkiLCJOYW1lIjoiQVBcL05lZWRzLWh1bWFuIiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfNzM3NTIxNzY2NzAxMjk5NjE3OSIsIk5hbWUiOiJBUFwvTmV3IiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfODQ4MTQ2OTM0ODAyNjY3ODg1MCIsIk5hbWUiOiJBUFwvQmFua0RldGFpbHNDaGFuZ2UiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF84NjQ5ODgyNTMyMDk1MTMxODk4IiwiTmFtZSI6IkFQXC9QYXltZW50UmVtaW5kZXIiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF84Njg1Njc0MzM2NjUzNDQ5NTA1IiwiTmFtZSI6IkFQXC9SZWplY3RlZCIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzg4NDQ1NDM3ODQ0NzI1ODg1MDIiLCJOYW1lIjoiQVBcL1Byb2Nlc3NlZCIsIlR5cGUiOiJ1c2VyIn1d" AuthScopesInvalid="False" ConnectionId="bc15d384-8cf7-4056-91da-3cb7d8f441a3" DisplayName="Remove Gmail Labels" sap:VirtualizedContainerService.HintSize="478.4,236.8" sap2010:WorkflowViewState.IdRef="RemoveEmailLabelsConnections_1" LabelSelectionMode="Variable" UseConnectionService="True">
+      <uga:RemoveEmailLabelsConnections.Email>
+        <InArgument x:TypeArguments="ugm:GmailMessage">
+          <CSharpValue x:TypeArguments="ugm:GmailMessage" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">email</CSharpValue>
+        </InArgument>
+      </uga:RemoveEmailLabelsConnections.Email>
+      <uga:RemoveEmailLabelsConnections.ManualEntrySelectedLabels>
+        <InArgument x:TypeArguments="scg:IEnumerable(x:String)">
+          <CSharpValue x:TypeArguments="scg:IEnumerable(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">new[] { "AP/New" }</CSharpValue>
+        </InArgument>
+      </uga:RemoveEmailLabelsConnections.ManualEntrySelectedLabels>
+      <uga:RemoveEmailLabelsConnections.SelectedLabelsBackup>
+        <usau:BackupSlot x:TypeArguments="ugage:LabelInputMode" StoredValue="Variable">
+          <usau:BackupSlot.BackupValues>
+            <scg:List x:TypeArguments="x:Object" x:Key="MultiSelect" Capacity="1">
+              <x:Null />
+            </scg:List>
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </uga:RemoveEmailLabelsConnections.SelectedLabelsBackup>
+    </uga:RemoveEmailLabelsConnections>
+    <uc:LogBusinessEvent sap:VirtualizedContainerService.HintSize="478.4,269.6" sap2010:WorkflowViewState.IdRef="LogBusinessEvent_1" in_Event="EmailFinalized" in_Process="MailboxTriage">
+      <uc:LogBusinessEvent.in_Data>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">new System.Collections.Generic.Dictionary&lt;System.String, System.Object&gt;() { { "Route", out_Route },{ "Class", emailClass } }</CSharpValue>
+        </InArgument>
+      </uc:LogBusinessEvent.in_Data>
+      <uc:LogBusinessEvent.in_TransactionId>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">in_MessageId</CSharpValue>
+        </InArgument>
+      </uc:LogBusinessEvent.in_TransactionId>
+    </uc:LogBusinessEvent>
   </Sequence>
 </Activity>
