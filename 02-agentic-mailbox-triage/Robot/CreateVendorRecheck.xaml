@@ -353,29 +353,29 @@
           </sap:WorkflowViewStateService.ViewState>
           <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Add Queue Item" FolderPath="uipath-dev" sap:VirtualizedContainerService.HintSize="451.2,175.2" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="Normal" QueueType="VV_VerificationQueue">
             <ui:AddQueueItem.ItemInformation>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;RequestId&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="RequestId">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">reference</CSharpValue>
               </InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;Source&quot;">Mailbox</InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;SubmittedAt&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="Source">Mailbox</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="SubmittedAt">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">submittedAt</CSharpValue>
               </InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;RequestedBy&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="RequestedBy">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">in_ReviewerEmail.Trim()</CSharpValue>
               </InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;VendorName&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="VendorName">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">vendorRow["VendorName"].ToString().Trim()</CSharpValue>
               </InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;Country&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="Country">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">vendorRow["Country"].ToString().Trim()</CSharpValue>
               </InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;Nip&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="Nip">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">vendorRow["Nip"].ToString().Trim()</CSharpValue>
               </InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;VatId&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="VatId">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">vendorRow["VatId"].ToString().Trim()</CSharpValue>
               </InArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="&quot;Iban&quot;">
+              <InArgument x:TypeArguments="x:String" x:Key="Iban">
                 <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">in_NewIban.Trim()</CSharpValue>
               </InArgument>
             </ui:AddQueueItem.ItemInformation>
