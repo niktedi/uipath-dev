@@ -12,7 +12,10 @@ const PAUSE_MS = 3000;
 function sendDevSet() { sendWhere_(r => r.DevSet === 'Y'); }
 function sendAll() { sendWhere_(() => true); }
 function sendCase(n) { sendWhere_(r => Number(r.Case) === Number(n)); }
-function sendCase1() { sendCase(1); } // handy for the Run button
+function sendCase1() { sendCase(1); } // the Run button cannot pass arguments
+function sendCase8() { sendCase(8); }
+function sendCase10() { sendCase(10); }
+function sendCase22() { sendCase(22); }
 
 function sendWhere_(predicate) {
   const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
