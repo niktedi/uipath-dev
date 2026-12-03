@@ -1,0 +1,11 @@
+OrderId,CustomerEmail,CustomerName,BuyerType,BuyerNip,ProductName,Category,Price,Currency,PurchaseDate,DeliveredAt
+DT-26-0101,uibot778+anna@gmail.com,Anna Kowalska,Consumer,,Smartfon Nova X5 128 GB,Phones,1499.00,PLN,2026-08-28,2026-08-30
+DT-25-0412,uibot778+firma@gmail.com,Biuro Projektowe Linia sp. z o.o.,Company,5252810008,Laptop ProBook 450 G10,Laptops,4299.00,PLN,2025-11-14,2025-11-17
+DT-26-0233,uibot778+kasia@gmail.com,Katarzyna Nowak,Consumer,,Słuchawki bezprzewodowe AirTone 300,Audio,349.00,PLN,2026-10-05,2026-10-07
+DT-26-0287,uibot778+marek@gmail.com,Marek Wiśniewski,Consumer,,Głośnik Bluetooth BoomBox Mini,Audio,299.00,PLN,2026-10-20,2026-10-22
+DT-24-0158,uibot778+piotr@gmail.com,Piotr Zieliński,Consumer,,Smartwatch FitPulse 2,Wearables,599.00,PLN,2024-05-20,2024-05-23
+DT-26-0310,uibot778+jdg@gmail.com,Jan Dąbrowski JD Usługi Księgowe,SoleTrader,9512340005,Ekspres do kawy BrewMaster 900,Home appliances,1899.00,PLN,2026-09-10,2026-09-12
+DT-26-0355,uibot778+ewa@gmail.com,Ewa Lewandowska,Consumer,,Telewizor Vista 55 QLED,TV,2799.00,PLN,2026-11-02,2026-11-05
+DT-26-0390,uibot778+anna@gmail.com,Anna Kowalska,Consumer,,Powerbank PowerGo 20000 mAh,Accessories,129.00,PLN,2026-11-10,2026-11-12
+DT-26-0402,uibot778+piotr@gmail.com,Piotr Zieliński,Consumer,,Mysz bezprzewodowa ClickAir,Accessories,89.00,PLN,2026-11-15,2026-11-18
+DT-22-0077,uibot778+marek@gmail.com,Marek Wiśniewski,Consumer,,Laptop CoreBook 14,Laptops,3199.00,PLN,2022-09-12,2022-09-15
