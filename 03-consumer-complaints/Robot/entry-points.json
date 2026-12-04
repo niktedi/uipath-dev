@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "AcknowledgeComplaint.xaml",
+      "uniqueId": "46465174-f560-4456-ab76-170f7ce81c4f",
+      "type": "process"
+    },
+    {
+      "filePath": "GetOrder.xaml",
+      "uniqueId": "78241611-2cf0-41cd-826d-c84feadcd3db",
+      "type": "process"
+    },
+    {
+      "filePath": "SaveAssessment.xaml",
+      "uniqueId": "8d3e2d21-c488-4220-85ec-9b236178807d",
+      "type": "process"
+    },
+    {
+      "filePath": "SyncLegalIndex.xaml",
+      "uniqueId": "1ed91f65-de59-4ead-8ecb-d93ab320abfd",
+      "type": "process"
+    }
+  ]
+}

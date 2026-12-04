@@ -1,0 +1,6 @@
+{
+  "Name": "UipathDev.ConsumerComplaints",
+  "ProjectType": "Process",
+  "Description": "Acknowledges consumer complaints and starts ComplaintTriageAgent, provides order lookup and assessment saving tools for the agent, and syncs the legal basis index",
+  "MainFile": "AcknowledgeComplaint.xaml"
+}

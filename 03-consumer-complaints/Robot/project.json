@@ -1,0 +1,79 @@
+{
+  "name": "UipathDev.ConsumerComplaints",
+  "projectId": "d6fd90fc-cd26-412a-abc8-cf83e52a4770",
+  "description": "Acknowledges consumer complaints and starts ComplaintTriageAgent, provides order lookup and assessment saving tools for the agent, and syncs the legal basis index",
+  "main": "AcknowledgeComplaint.xaml",
+  "dependencies": {
+    "UiPath.GSuite.Activities": "[3.12.10]",
+    "UiPath.IntegrationService.Activities": "[1.36.0]",
+    "UiPath.System.Activities": "[26.10.1]",
+    "UipathDev.Shared": "[1.0.0]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.1",
+  "studioVersion": "27.0.207.0",
+  "projectVersion": "0.1.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": false,
+    "supportsPersistence": false,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "CSharp",
+  "entryPoints": [
+    {
+      "filePath": "AcknowledgeComplaint.xaml",
+      "uniqueId": "46465174-f560-4456-ab76-170f7ce81c4f",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "GetOrder.xaml",
+      "uniqueId": "78241611-2cf0-41cd-826d-c84feadcd3db",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "SaveAssessment.xaml",
+      "uniqueId": "8d3e2d21-c488-4220-85ec-9b236178807d",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "SyncLegalIndex.xaml",
+      "uniqueId": "1ed91f65-de59-4ead-8ecb-d93ab320abfd",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows",
+  "dotNetVersion": "net10.0"
+}
