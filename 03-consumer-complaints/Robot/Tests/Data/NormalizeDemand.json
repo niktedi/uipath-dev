@@ -1,0 +1,56 @@
+[
+  {
+    "in_CaseName": "Repair",
+    "in_Demand": "naprawa",
+    "in_ExpectedDemand": "Repair",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "Replacement",
+    "in_Demand": "wymiana",
+    "in_ExpectedDemand": "Replacement",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "PriceReduction",
+    "in_Demand": "obniżenie ceny",
+    "in_ExpectedDemand": "PriceReduction",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "Withdrawal",
+    "in_Demand": "odstąpienie od umowy",
+    "in_ExpectedDemand": "Withdrawal",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "UpperAndSpaces",
+    "in_Demand": " Naprawa ",
+    "in_ExpectedDemand": "Repair",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "UpperPolish",
+    "in_Demand": "OBNIŻENIE CENY",
+    "in_ExpectedDemand": "PriceReduction",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "DecomposedZDot",
+    "in_Demand": "obniz\u0307enie ceny",
+    "in_ExpectedDemand": "PriceReduction",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "Unknown",
+    "in_Demand": "zwrot",
+    "in_ExpectedDemand": "",
+    "in_ExpectedError": "Unknown demand: 'zwrot'"
+  },
+  {
+    "in_CaseName": "Empty",
+    "in_Demand": "",
+    "in_ExpectedDemand": "",
+    "in_ExpectedError": "Unknown demand: ''"
+  }
+]

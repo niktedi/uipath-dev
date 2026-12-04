@@ -1,0 +1,50 @@
+[
+  {
+    "in_CaseName": "Regular",
+    "in_ReceivedAt": "2026-12-03 14:14:49",
+    "in_ExpectedDueDate": "2026-12-17",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "EndOfDay",
+    "in_ReceivedAt": "2026-12-03 23:59:59",
+    "in_ExpectedDueDate": "2026-12-17",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "StartOfDay",
+    "in_ReceivedAt": "2026-12-03 00:00:00",
+    "in_ExpectedDueDate": "2026-12-17",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "YearEnd",
+    "in_ReceivedAt": "2026-12-20 10:00:00",
+    "in_ExpectedDueDate": "2027-01-03",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "February",
+    "in_ReceivedAt": "2026-02-20 10:00:00",
+    "in_ExpectedDueDate": "2026-03-06",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "LeapYear",
+    "in_ReceivedAt": "2028-02-20 10:00:00",
+    "in_ExpectedDueDate": "2028-03-05",
+    "in_ExpectedError": ""
+  },
+  {
+    "in_CaseName": "SheetFormatRejected",
+    "in_ReceivedAt": "12/3/2026 14:14:49",
+    "in_ExpectedDueDate": "",
+    "in_ExpectedError": "Invalid ReceivedAt: '12/3/2026 14:14:49'"
+  },
+  {
+    "in_CaseName": "Empty",
+    "in_ReceivedAt": "",
+    "in_ExpectedDueDate": "",
+    "in_ExpectedError": "Invalid ReceivedAt: ''"
+  }
+]

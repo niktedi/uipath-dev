@@ -41,7 +41,32 @@
     "processOptions": {
       "ignoredFiles": []
     },
-    "fileInfoCollection": [],
+    "fileInfoCollection": [
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "a603ae3a-134c-4c75-95eb-a852a784f6a8",
+        "dataVariationFilePath": ".variations\\ComputeComplaintId_1.json",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\ComputeComplaintId_Test.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "b6420e27-35f4-44c9-a2ac-3306f53de0e7",
+        "dataVariationFilePath": ".variations\\ComputeResponseDueDate.json",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\ComputeResponseDueDate_Test.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "f2b1dd24-a86a-41f3-bc3e-d91059fbf8df",
+        "dataVariationFilePath": ".variations\\NormalizeDemand.json",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\NormalizeDemand_Test.xaml"
+      }
+    ],
     "saveToCloud": false
   },
   "expressionLanguage": "CSharp",

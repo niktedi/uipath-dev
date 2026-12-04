@@ -1,0 +1,16 @@
+{
+  "dataVariationFileInfo": [
+    {
+      "filePath": ".variations\\ComputeResponseDueDate.json",
+      "dataVariationType": "File"
+    },
+    {
+      "filePath": ".variations\\NormalizeDemand.json",
+      "dataVariationType": "File"
+    },
+    {
+      "filePath": ".variations\\ComputeComplaintId_1.json",
+      "dataVariationType": "File"
+    }
+  ]
+}
