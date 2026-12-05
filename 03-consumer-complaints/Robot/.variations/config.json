@@ -11,6 +11,10 @@
     {
       "filePath": ".variations\\ComputeComplaintId_1.json",
       "dataVariationType": "File"
+    },
+    {
+      "filePath": ".variations\\BuildIntakeNotice.json",
+      "dataVariationType": "File"
     }
   ]
 }

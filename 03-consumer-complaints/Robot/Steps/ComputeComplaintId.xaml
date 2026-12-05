@@ -33,13 +33,14 @@
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
       <x:String>System.Windows.Markup</x:String>
-      <x:String>GlobalVariablesNamespace</x:String>
-      <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.Reflection</x:String>
       <x:String>System.Runtime.Serialization</x:String>
       <x:String>System.Linq.Expressions</x:String>
       <x:String>System.Globalization</x:String>
       <x:String>System.Security.Cryptography</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.CB06B9F0A5F_v2_sub_generateChatCompletion_Create.Bundle</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -85,9 +86,10 @@
       <AssemblyReference>System.Security.Cryptography</AssemblyReference>
       <AssemblyReference>System.Security.Cryptography.Pkcs</AssemblyReference>
       <AssemblyReference>System.Security.Cryptography.ProtectedData</AssemblyReference>
+      <AssemblyReference>CB06B9F0A5F_v2_sub_g.3gUEm3XX7oL1KskZa4hMR7L4</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ComputeComplaintId" sap:VirtualizedContainerService.HintSize="772.4000000000001,1224" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ComputeComplaintId" sap:VirtualizedContainerService.HintSize="451.2,1224" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="hashHex" />
       <Variable x:TypeArguments="x:String" Name="hashSource" />

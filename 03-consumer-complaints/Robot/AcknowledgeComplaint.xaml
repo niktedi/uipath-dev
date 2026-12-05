@@ -22,8 +22,6 @@
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
       <x:String>System.Windows.Markup</x:String>
-      <x:String>GlobalVariablesNamespace</x:String>
-      <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.Linq.Expressions</x:String>
       <x:String>System.Runtime.Serialization</x:String>
       <x:String>System.Reflection</x:String>
@@ -49,6 +47,9 @@
       <x:String>System.Net.Http</x:String>
       <x:String>System.Threading.Tasks</x:String>
       <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.CB06B9F0A5F_v2_sub_generateChatCompletion_Create.Bundle</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -122,9 +123,10 @@
       <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>CB06B9F0A5F_v2_sub_g.3gUEm3XX7oL1KskZa4hMR7L4</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="AcknowledgeComplaint" sap:VirtualizedContainerService.HintSize="755.2,6693.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="AcknowledgeComplaint" sap:VirtualizedContainerService.HintSize="766.8000000000001,7132" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="failedCount">
         <Variable.Default>
@@ -292,14 +294,21 @@
         </InArgument>
       </ui:LogMessage.Message>
     </ui:LogMessage>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For each form response" sap:VirtualizedContainerService.HintSize="755.2,3538.4" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For each form response" sap:VirtualizedContainerService.HintSize="755.2,3976.8" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="753.6,3356.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="753.6,3795.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="intakeNotice" />
+              <Variable x:TypeArguments="x:String" Name="intakeIssues" />
+              <Variable x:TypeArguments="x:String" Name="descReason" />
+              <Variable x:TypeArguments="x:Boolean" Name="describesProblem" />
+              <Variable x:TypeArguments="x:Boolean" Name="mentionsProduct" />
+              <Variable x:TypeArguments="x:Boolean" Name="isCoherent" />
+              <Variable x:TypeArguments="x:Boolean" Name="descChecked" />
               <Variable x:TypeArguments="x:Boolean" Name="orderFound" />
               <Variable x:TypeArguments="x:String" Name="dueDate" />
               <Variable x:TypeArguments="x:String" Name="demand" />
@@ -316,9 +325,9 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <TryCatch DisplayName="Process row" sap:VirtualizedContainerService.HintSize="720,3296.8" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch DisplayName="Process row" sap:VirtualizedContainerService.HintSize="720,3735.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <TryCatch.Try>
-                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718.4,1902.4" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718.4,2340.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -403,7 +412,7 @@
                       </InArgument>
                     </ui:InvokeWorkflowFile.Arguments>
                   </ui:InvokeWorkflowFile>
-                  <If DisplayName="If Already acknowledged?" sap:VirtualizedContainerService.HintSize="684.8,1424" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If DisplayName="If Already acknowledged?" sap:VirtualizedContainerService.HintSize="684.8,1862.4" sap2010:WorkflowViewState.IdRef="If_1">
                     <If.Condition>
                       <InArgument x:TypeArguments="x:Boolean">
                         <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">acknowledgedIds.Contains(complaintId)</CSharpValue>
@@ -426,14 +435,14 @@
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="683.2,1036.8" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="683.2,1475.2" sap2010:WorkflowViewState.IdRef="Sequence_8">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Sequence DisplayName="New complaint" sap:VirtualizedContainerService.HintSize="649.6,976.8" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <Sequence DisplayName="New complaint" sap:VirtualizedContainerService.HintSize="649.6,1415.2" sap2010:WorkflowViewState.IdRef="Sequence_9">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -489,11 +498,67 @@
                               </scg:List>
                             </ui:MultipleAssign.AssignOperations>
                           </ui:MultipleAssign>
-                          <ui:Comment sap:VirtualizedContainerService.HintSize="616,88" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// 5.5b: AssessDescription + BuildIntakeNotice&#xD;&#xA;" />
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="AssessDescription - Invoke Workflow File (Steps\AssessDescription.xaml)" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Steps\AssessDescription.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_Reason">
+                                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_23">descReason</CSharpReference>
+                              </OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_DescribesProblem">
+                                <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_24">describesProblem</CSharpReference>
+                              </OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_MentionsProduct">
+                                <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_25">mentionsProduct</CSharpReference>
+                              </OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_IsCoherent">
+                                <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_26">isCoherent</CSharpReference>
+                              </OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Checked">
+                                <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_27">descChecked</CSharpReference>
+                              </OutArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Description">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_43">description</CSharpValue>
+                              </InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="BuildIntakeNotice - Invoke Workflow File (Steps\BuildIntakeNotice.xaml)" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Steps\BuildIntakeNotice.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_IntakeNotice">
+                                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_28">intakeNotice</CSharpReference>
+                              </OutArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_IntakeIssues">
+                                <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_29">intakeIssues</CSharpReference>
+                              </OutArgument>
+                              <InArgument x:TypeArguments="x:Boolean" x:Key="in_DescribesProblem">
+                                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_44">describesProblem</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="x:Boolean" x:Key="in_MentionsProduct">
+                                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_45">mentionsProduct</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="x:Boolean" x:Key="in_IsCoherent">
+                                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_46">isCoherent</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="x:Boolean" x:Key="in_DescriptionChecked">
+                                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_47">descChecked</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="x:Boolean" x:Key="in_OrderFound">
+                                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_48">orderFound</CSharpValue>
+                              </InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_OrderId">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_49">orderId</CSharpValue>
+                              </InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
                           <ui:LogMessage DisplayName="Log dry run" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info">
                             <ui:LogMessage.Message>
                               <InArgument x:TypeArguments="x:Object">
-                                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_28">string.Join(" | ", new string[] { "DRY RUN", complaintId, receivedAt, orderId, orderFound ? "order OK" : "ORDER NOT FOUND", email.Trim(), demand, "due " + dueDate })</CSharpValue>
+                                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_50">string.Join(" | ", new string[] { "DRY RUN", complaintId, orderId, orderFound ? "order OK" : "ORDER NOT FOUND", demand, "due " + dueDate, "issues: " + (intakeIssues == "" ? "none" : intakeIssues), "model: " + descReason })</CSharpValue>
+                              </InArgument>
+                            </ui:LogMessage.Message>
+                          </ui:LogMessage>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info">
+                            <ui:LogMessage.Message>
+                              <InArgument x:TypeArguments="x:Object">
+                                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">"NOTICE | " + complaintId + " | " + (intakeNotice == "" ? "(empty)" : intakeNotice.Replace("\n", " / "))</CSharpValue>
                               </InArgument>
                             </ui:LogMessage.Message>
                           </ui:LogMessage>
@@ -548,7 +613,7 @@
                                 </InArgument>
                               </ui:LogMessage.Message>
                             </ui:LogMessage>
-                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,99.2" sap2010:WorkflowViewState.IdRef="Comment_5" Text="// 5.5c: LogBusinessEvent ComplaintRowSkipped&#xD;&#xA;&#xA;" />
+                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,99.2" sap2010:WorkflowViewState.IdRef="Comment_5" Text="// 5.5c: LogBusinessEvent ComplaintRowSkipped&#xA;&#xA;" />
                           </Sequence>
                         </If.Then>
                         <If.Else>
@@ -578,7 +643,7 @@
                                 </InArgument>
                               </ui:LogMessage.Message>
                             </ui:LogMessage>
-                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,99.2" sap2010:WorkflowViewState.IdRef="Comment_4" Text="// 5.5c: LogBusinessEvent ComplaintRowFailed&#xD;&#xA;" />
+                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,99.2" sap2010:WorkflowViewState.IdRef="Comment_4" Text="// 5.5c: LogBusinessEvent ComplaintRowFailed&#xA;" />
                           </Sequence>
                         </If.Else>
                       </If>
@@ -618,7 +683,7 @@
           </InArgument>
         </ui:LogMessage.Message>
       </ui:LogMessage>
-      <ui:Comment sap:VirtualizedContainerService.HintSize="616,99.2" sap2010:WorkflowViewState.IdRef="Comment_6" Text="// 5.5c: If failedCount &gt; 0 → Throw (job Faulted)&#xD;&#xA;&#xD;&#xA;" />
+      <ui:Comment sap:VirtualizedContainerService.HintSize="616,99.2" sap2010:WorkflowViewState.IdRef="Comment_6" Text="// 5.5c: If failedCount &gt; 0 → Throw (job Faulted)&#xA;&#xA;" />
     </Sequence>
   </Sequence>
 </Activity>

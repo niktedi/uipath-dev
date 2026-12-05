@@ -65,6 +65,14 @@
         "testCaseType": "TestCase",
         "executionTemplateInvokeIsolated": false,
         "fileName": "Tests\\NormalizeDemand_Test.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "a7f0a395-1875-40d6-a312-a42ddfb10e4c",
+        "dataVariationFilePath": ".variations\\BuildIntakeNotice.json",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\BuildIntakeNotice_Test.xaml"
       }
     ],
     "saveToCloud": false

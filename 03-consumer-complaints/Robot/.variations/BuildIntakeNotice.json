@@ -1,0 +1,112 @@
+[
+  {
+    "in_CaseName": "AllGood",
+    "in_OrderId": "DT-26-0101",
+    "in_OrderFound": "True",
+    "in_DescriptionChecked": "True",
+    "in_IsCoherent": "True",
+    "in_MentionsProduct": "True",
+    "in_DescribesProblem": "True",
+    "in_ExpectedIssues": "",
+    "in_ExpectedNotice": ""
+  },
+  {
+    "in_CaseName": "FoundNoProductNotAsked",
+    "in_OrderId": "DT-26-0101",
+    "in_OrderFound": "True",
+    "in_DescriptionChecked": "True",
+    "in_IsCoherent": "True",
+    "in_MentionsProduct": "False",
+    "in_DescribesProblem": "True",
+    "in_ExpectedIssues": "",
+    "in_ExpectedNotice": ""
+  },
+  {
+    "in_CaseName": "OrderNotFoundOnly",
+    "in_OrderId": "DT-26-0110",
+    "in_OrderFound": "False",
+    "in_DescriptionChecked": "True",
+    "in_IsCoherent": "True",
+    "in_MentionsProduct": "True",
+    "in_DescribesProblem": "True",
+    "in_ExpectedIssues": "OrderNotFound",
+    "in_ExpectedNotice": "Nie odnaleźliśmy zamówienia o numerze DT-26-0110. Prosimy o odpowiedź na tę wiadomość z prawidłowym numerem zamówienia lub dowodem zakupu (np. paragonem albo fakturą).\n\nTermin odpowiedzi podany powyżej pozostaje bez zmian."
+  },
+  {
+    "in_CaseName": "Incoherent",
+    "in_OrderId": "DT-26-0101",
+    "in_OrderFound": "True",
+    "in_DescriptionChecked": "True",
+    "in_IsCoherent": "False",
+    "in_MentionsProduct": "False",
+    "in_DescribesProblem": "False",
+    "in_ExpectedIssues": "DescriptionIncoherent",
+    "in_ExpectedNotice": "Opis problemu jest dla nas niezrozumiały. Prosimy o odpowiedź na tę wiadomość z opisem: co dokładnie nie działa, od kiedy i w jakich okolicznościach.\n\nTermin odpowiedzi podany powyżej pozostaje bez zmian."
+  },
+  {
+    "in_CaseName": "ProblemMissing",
+    "in_OrderId": "DT-26-0101",
+    "in_OrderFound": "True",
+    "in_DescriptionChecked": "True",
+    "in_IsCoherent": "True",
+    "in_MentionsProduct": "True",
+    "in_DescribesProblem": "False",
+    "in_ExpectedIssues": "ProblemMissing",
+    "in_ExpectedNotice": "W zgłoszeniu brakuje opisu wady. Prosimy o odpowiedź na tę wiadomość z informacją, co dokładnie nie działa i od kiedy.\n\nTermin odpowiedzi podany powyżej pozostaje bez zmian."
+  },
+  {
+    "in_CaseName": "NotFoundIncoherentNoProduct",
+    "in_OrderId": "000789",
+    "in_OrderFound": "False",
+    "in_DescriptionChecked": "True",
+    "in_IsCoherent": "False",
+    "in_MentionsProduct": "False",
+    "in_DescribesProblem": "False",
+    "in_ExpectedIssues": "OrderNotFound; DescriptionIncoherent; ProductMissing",
+    "in_ExpectedNotice": "Nie odnaleźliśmy zamówienia o numerze 000789. Prosimy o odpowiedź na tę wiadomość z prawidłowym numerem zamówienia lub dowodem zakupu (np. paragonem albo fakturą).\n\nOpis problemu jest dla nas niezrozumiały. Prosimy o odpowiedź na tę wiadomość z opisem: co dokładnie nie działa, od kiedy i w jakich okolicznościach.\n\nProsimy także o podanie, którego produktu dotyczy reklamacja.\n\nTermin odpowiedzi podany powyżej pozostaje bez zmian."
+  },
+  {
+    "in_CaseName": "NotFoundNoProduct",
+    "in_OrderId": "DT-26-0110",
+    "in_OrderFound": "False",
+    "in_DescriptionChecked": "True",
+    "in_IsCoherent": "True",
+    "in_MentionsProduct": "False",
+    "in_DescribesProblem": "True",
+    "in_ExpectedIssues": "OrderNotFound; ProductMissing",
+    "in_ExpectedNotice": "Nie odnaleźliśmy zamówienia o numerze DT-26-0110. Prosimy o odpowiedź na tę wiadomość z prawidłowym numerem zamówienia lub dowodem zakupu (np. paragonem albo fakturą).\n\nProsimy także o podanie, którego produktu dotyczy reklamacja.\n\nTermin odpowiedzi podany powyżej pozostaje bez zmian."
+  },
+  {
+    "in_CaseName": "NotCheckedFound",
+    "in_OrderId": "DT-26-0101",
+    "in_OrderFound": "True",
+    "in_DescriptionChecked": "False",
+    "in_IsCoherent": "True",
+    "in_MentionsProduct": "True",
+    "in_DescribesProblem": "True",
+    "in_ExpectedIssues": "DescriptionNotChecked",
+    "in_ExpectedNotice": ""
+  },
+  {
+    "in_CaseName": "NotCheckedNotFound",
+    "in_OrderId": "DT-26-0001",
+    "in_OrderFound": "False",
+    "in_DescriptionChecked": "False",
+    "in_IsCoherent": "True",
+    "in_MentionsProduct": "True",
+    "in_DescribesProblem": "True",
+    "in_ExpectedIssues": "OrderNotFound; DescriptionNotChecked",
+    "in_ExpectedNotice": "Nie odnaleźliśmy zamówienia o numerze DT-26-0001. Prosimy o odpowiedź na tę wiadomość z prawidłowym numerem zamówienia lub dowodem zakupu (np. paragonem albo fakturą).\n\nTermin odpowiedzi podany powyżej pozostaje bez zmian."
+  },
+  {
+    "in_CaseName": "NotCheckedIgnoresFlags",
+    "in_OrderId": "DT-26-0101",
+    "in_OrderFound": "True",
+    "in_DescriptionChecked": "False",
+    "in_IsCoherent": "False",
+    "in_MentionsProduct": "False",
+    "in_DescribesProblem": "False",
+    "in_ExpectedIssues": "DescriptionNotChecked",
+    "in_ExpectedNotice": ""
+  }
+]
