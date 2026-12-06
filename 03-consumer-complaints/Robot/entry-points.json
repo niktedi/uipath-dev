@@ -9,7 +9,80 @@
     {
       "filePath": "GetOrder.xaml",
       "uniqueId": "78241611-2cf0-41cd-826d-c84feadcd3db",
-      "type": "process"
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_OrderId": {
+            "type": "string"
+          },
+          "in_CustomerEmail": {
+            "type": "string"
+          },
+          "in_DiscoveredAt": {
+            "type": "string"
+          },
+          "in_ReceivedAt": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_Found": {
+            "type": "boolean"
+          },
+          "out_BuyerType": {
+            "type": "string"
+          },
+          "out_CustomerName": {
+            "type": "string"
+          },
+          "out_Category": {
+            "type": "string"
+          },
+          "out_ProductName": {
+            "type": "string"
+          },
+          "out_Price": {
+            "type": "string"
+          },
+          "out_PurchaseDate": {
+            "type": "string"
+          },
+          "out_Regime": {
+            "type": "string"
+          },
+          "out_DeliveredAt": {
+            "type": "string"
+          },
+          "out_WithinLiabilityPeriod": {
+            "type": "boolean"
+          },
+          "out_LiabilityCheckDate": {
+            "type": "string"
+          },
+          "out_LiabilityCheckBasis": {
+            "type": "string"
+          },
+          "out_ResponseDueDate": {
+            "type": "string"
+          },
+          "out_EmailMatches": {
+            "type": "boolean"
+          },
+          "out_RelatedCount": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          },
+          "out_RelatedComplaints": {
+            "type": "string"
+          }
+        }
+      }
     },
     {
       "filePath": "SaveAssessment.xaml",

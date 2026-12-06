@@ -13,7 +13,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.1",
   "studioVersion": "27.0.207.0",
-  "projectVersion": "0.1.0",
+  "projectVersion": "0.3.0",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,
@@ -73,6 +73,14 @@
         "testCaseType": "TestCase",
         "executionTemplateInvokeIsolated": false,
         "fileName": "Tests\\BuildIntakeNotice_Test.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "29213504-e64f-47dd-aac8-69c51400e686",
+        "dataVariationFilePath": ".variations\\ComputeLiability.json",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\ComputeLiability_Test.xaml"
       }
     ],
     "saveToCloud": false

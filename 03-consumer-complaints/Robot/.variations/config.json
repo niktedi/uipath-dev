@@ -15,6 +15,10 @@
     {
       "filePath": ".variations\\BuildIntakeNotice.json",
       "dataVariationType": "File"
+    },
+    {
+      "filePath": ".variations\\ComputeLiability.json",
+      "dataVariationType": "File"
     }
   ]
 }
