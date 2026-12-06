@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="AcknowledgeComplaint" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ug="clr-namespace:UipathDev_Shared.Google;assembly=UipathDev.Shared" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="AcknowledgeComplaint" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uc="clr-namespace:UipathDev_Shared.Common;assembly=UipathDev.Shared" xmlns:ug="clr-namespace:UipathDev_Shared.Google;assembly=UipathDev.Shared" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:un="clr-namespace:UipathDev_Shared.Notify;assembly=UipathDev.Shared" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -50,6 +50,25 @@
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
       <x:String>UiPath.IntegrationService.Activities.SWEntities.CB06B9F0A5F_v2_sub_generateChatCompletion_Create.Bundle</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UipathDev_Shared.Notify</x:String>
+      <x:String>UiPath.GSuite</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.GSuite.Activities.Gmail.Enums</x:String>
+      <x:String>UipathDev_Shared.Common</x:String>
+      <x:String>UiPath.Sdk.Activities.Design.ViewModels</x:String>
+      <x:String>UiPath.Sdk.Activities.Design.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Web.Activities.ViewModels</x:String>
+      <x:String>UiPath.Web.Activities.ViewModels.Models</x:String>
+      <x:String>UiPath.Web.Activities.RulesLibrary</x:String>
+      <x:String>UiPath.Activities.Presentation.Editors</x:String>
+      <x:String>UiPath.Web.Activities.Design</x:String>
+      <x:String>UiPath.Web.Activities.Design.ViewModel</x:String>
+      <x:String>UiPath.Web.Activities.Design.Utils</x:String>
+      <x:String>UiPath.Web.Activities.Design.REST</x:String>
+      <x:String>UiPath.Web.Activities.Design.Properties</x:String>
+      <x:String>UiPath.Web.Activities.Design.Converters</x:String>
+      <x:String>Newtonsoft.Json</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -124,9 +143,15 @@
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
       <AssemblyReference>CB06B9F0A5F_v2_sub_g.3gUEm3XX7oL1KskZa4hMR7L4</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.RulesLibrary</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.Design</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="AcknowledgeComplaint" sap:VirtualizedContainerService.HintSize="766.8000000000001,7132" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="AcknowledgeComplaint" sap:VirtualizedContainerService.HintSize="766.8000000000001,9948.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="failedCount">
         <Variable.Default>
@@ -151,6 +176,7 @@
       <Variable x:TypeArguments="x:String" Name="htmlTemplate" />
       <Variable x:TypeArguments="x:String" Name="serviceContact" />
       <Variable x:TypeArguments="x:String" Name="sheetId" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AckTemplate" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -179,6 +205,13 @@
       </ui:ReadTextFile.Content>
     </ui:ReadTextFile>
     <ui:Comment sap:VirtualizedContainerService.HintSize="755.2,88" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// 5.5c: Build Data Table dt_AckTemplate" />
+    <ui:BuildDataTable DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="755.2,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;ComplaintId&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;ReceivedAt&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;CustomerEmail&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;OrderId&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;CustomerDemand&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Description&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;ResponseDueDate&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;AcknowledgedAt&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;                &lt;xs:element name=&quot;IntakeIssues&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;  &lt;TableName /&gt;&#xD;&#xA;&lt;/NewDataSet&gt;">
+      <ui:BuildDataTable.DataTable>
+        <OutArgument x:TypeArguments="sd:DataTable">
+          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_30">dt_AckTemplate</CSharpReference>
+        </OutArgument>
+      </ui:BuildDataTable.DataTable>
+    </ui:BuildDataTable>
     <ug:SheetsReadTable out_RowCount="{x:Null}" DisplayName="Read form responses" sap:VirtualizedContainerService.HintSize="755.2,444.8" sap2010:WorkflowViewState.IdRef="SheetsReadTable_1" Read_Range="9fa4a06e-cd40-4b26-adfe-8673ffea53c2" in_HasHeaders="True" in_SheetName="FormResponses">
       <ug:SheetsReadTable.in_Range>
         <InArgument x:TypeArguments="x:String">
@@ -294,13 +327,13 @@
         </InArgument>
       </ui:LogMessage.Message>
     </ui:LogMessage>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For each form response" sap:VirtualizedContainerService.HintSize="755.2,3976.8" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="For each form response" sap:VirtualizedContainerService.HintSize="755.2,6332.8" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="753.6,3795.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="753.6,6151.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="intakeNotice" />
               <Variable x:TypeArguments="x:String" Name="intakeIssues" />
@@ -325,9 +358,9 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <TryCatch DisplayName="Process row" sap:VirtualizedContainerService.HintSize="720,3735.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch DisplayName="Process row" sap:VirtualizedContainerService.HintSize="720,6091.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <TryCatch.Try>
-                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718.4,2340.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718.4,4140" sap2010:WorkflowViewState.IdRef="Sequence_4">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -412,7 +445,7 @@
                       </InArgument>
                     </ui:InvokeWorkflowFile.Arguments>
                   </ui:InvokeWorkflowFile>
-                  <If DisplayName="If Already acknowledged?" sap:VirtualizedContainerService.HintSize="684.8,1862.4" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If DisplayName="If Already acknowledged?" sap:VirtualizedContainerService.HintSize="684.8,3661.6" sap2010:WorkflowViewState.IdRef="If_1">
                     <If.Condition>
                       <InArgument x:TypeArguments="x:Boolean">
                         <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">acknowledgedIds.Contains(complaintId)</CSharpValue>
@@ -435,14 +468,18 @@
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="683.2,1475.2" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="683.2,3274.4" sap2010:WorkflowViewState.IdRef="Sequence_8">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Sequence DisplayName="New complaint" sap:VirtualizedContainerService.HintSize="649.6,1415.2" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <Sequence DisplayName="New complaint" sap:VirtualizedContainerService.HintSize="649.6,3214.4" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="sd:DataTable" Name="dt_AckRow" />
+                            <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="mailValues" />
+                          </Sequence.Variables>
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -548,21 +585,103 @@
                               </InArgument>
                             </ui:InvokeWorkflowFile.Arguments>
                           </ui:InvokeWorkflowFile>
-                          <ui:LogMessage DisplayName="Log dry run" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info">
-                            <ui:LogMessage.Message>
-                              <InArgument x:TypeArguments="x:Object">
-                                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_50">string.Join(" | ", new string[] { "DRY RUN", complaintId, orderId, orderFound ? "order OK" : "ORDER NOT FOUND", demand, "due " + dueDate, "issues: " + (intakeIssues == "" ? "none" : intakeIssues), "model: " + descReason })</CSharpValue>
-                              </InArgument>
-                            </ui:LogMessage.Message>
-                          </ui:LogMessage>
-                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info">
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Trace">
                             <ui:LogMessage.Message>
                               <InArgument x:TypeArguments="x:Object">
                                 <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">"NOTICE | " + complaintId + " | " + (intakeNotice == "" ? "(empty)" : intakeNotice.Replace("\n", " / "))</CSharpValue>
                               </InArgument>
                             </ui:LogMessage.Message>
                           </ui:LogMessage>
-                          <ui:Comment sap:VirtualizedContainerService.HintSize="616,99.2" sap2010:WorkflowViewState.IdRef="Comment_3" Text="//5.5c: SendGmail, upsert Acknowledgements, ComplaintAcknowledged" />
+                          <ui:Comment sap:VirtualizedContainerService.HintSize="616,108" sap2010:WorkflowViewState.IdRef="Comment_3" Text="//5.5c: SendGmail, upsert Acknowledgements, ComplaintAcknowledged" />
+                          <Assign DisplayName="Prepare mail values" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">
+                                <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_31">mailValues</CSharpReference>
+                              </OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">
+                                <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">new Dictionary&lt;string, string&gt; { { "ComplaintId", complaintId }, { "OrderId", orderId }, { "ReceivedAt", DateTime.ParseExact(receivedAt, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture).ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture) }, { "Demand", rawDemand.Trim() }, { "ResponseDueDate", DateTime.ParseExact(dueDate, "yyyy-MM-dd", CultureInfo.InvariantCulture).ToString("dd.MM.yyyy", CultureInfo.InvariantCulture) }, { "ServiceContact", serviceContact }, { "IntakeNotice", intakeNotice } }</CSharpValue>
+                              </InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <un:SendGmail in_Attachments="{x:Null}" Get_File_or_Folder="05f29d7f-f635-477a-8b94-00df1ac3ac24" sap:VirtualizedContainerService.HintSize="616,507.2" sap2010:WorkflowViewState.IdRef="SendGmail_1" Send_Email="bc15d384-8cf7-4056-91da-3cb7d8f441a3" in_SaveAsDraft="False" in_Subject="Reklamacja {{ComplaintId}} — potwierdzenie otrzymania">
+                            <un:SendGmail.in_HtmlTemplate>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_54">htmlTemplate</CSharpValue>
+                              </InArgument>
+                            </un:SendGmail.in_HtmlTemplate>
+                            <un:SendGmail.in_To>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_53">email.Trim()</CSharpValue>
+                              </InArgument>
+                            </un:SendGmail.in_To>
+                            <un:SendGmail.in_Values>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">
+                                <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_55">mailValues</CSharpValue>
+                              </InArgument>
+                            </un:SendGmail.in_Values>
+                          </un:SendGmail>
+                          <Assign DisplayName="New acknowledgement row" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="sd:DataTable">
+                                <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_32">dt_AckRow</CSharpReference>
+                              </OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="sd:DataTable">
+                                <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_56">dt_AckTemplate.Clone()</CSharpValue>
+                              </InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:AddDataRow DataRow="{x:Null}" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="616,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+                            <ui:AddDataRow.ArrayRow>
+                              <InArgument x:TypeArguments="s:Object[]">
+                                <CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_57">new object[] { complaintId, receivedAt, email.Trim(), orderId, demand, description.Trim(), dueDate, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture), intakeIssues }</CSharpValue>
+                              </InArgument>
+                            </ui:AddDataRow.ArrayRow>
+                            <ui:AddDataRow.DataTable>
+                              <InOutArgument x:TypeArguments="sd:DataTable">
+                                <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_33">dt_AckRow</CSharpReference>
+                              </InOutArgument>
+                            </ui:AddDataRow.DataTable>
+                          </ui:AddDataRow>
+                          <ug:SheetsUpsertByKey out_RowsInserted="{x:Null}" out_RowsUpdated="{x:Null}" DisplayName="Save acknowledgement" sap:VirtualizedContainerService.HintSize="616,444.8" sap2010:WorkflowViewState.IdRef="SheetsUpsertByKey_1" Write_Range="9fa4a06e-cd40-4b26-adfe-8673ffea53c2" in_KeyColumn="ComplaintId" in_SheetName="Acknowledgements">
+                            <ug:SheetsUpsertByKey.in_Data>
+                              <InArgument x:TypeArguments="sd:DataTable">
+                                <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_59">dt_AckRow</CSharpValue>
+                              </InArgument>
+                            </ug:SheetsUpsertByKey.in_Data>
+                            <ug:SheetsUpsertByKey.in_SpreadsheetId>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_58">sheetId</CSharpValue>
+                              </InArgument>
+                            </ug:SheetsUpsertByKey.in_SpreadsheetId>
+                          </ug:SheetsUpsertByKey>
+                          <Assign sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_8">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Int32">
+                                <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_34">acknowledgedCount</CSharpReference>
+                              </OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Int32">
+                                <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_60">acknowledgedCount + 1</CSharpValue>
+                              </InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <uc:LogBusinessEvent DisplayName="Log acknowledged" sap:VirtualizedContainerService.HintSize="616,269.6" sap2010:WorkflowViewState.IdRef="LogBusinessEvent_1" in_Event="ComplaintAcknowledged" in_Process="ConsumerComplaints">
+                            <uc:LogBusinessEvent.in_Data>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+                                <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_62">new Dictionary&lt;string, object&gt; { { "OrderId", orderId }, { "ResponseDueDate", dueDate }, { "IntakeIssues", intakeIssues } }</CSharpValue>
+                              </InArgument>
+                            </uc:LogBusinessEvent.in_Data>
+                            <uc:LogBusinessEvent.in_TransactionId>
+                              <InArgument x:TypeArguments="x:String">
+                                <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_61">complaintId</CSharpValue>
+                              </InArgument>
+                            </uc:LogBusinessEvent.in_TransactionId>
+                          </uc:LogBusinessEvent>
                         </Sequence>
                       </Sequence>
                     </If.Else>
@@ -575,20 +694,20 @@
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718.4,1237.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718.4,1794.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <If DisplayName="If Business or technical?" sap:VirtualizedContainerService.HintSize="684.8,1177.6" sap2010:WorkflowViewState.IdRef="If_2">
+                      <If DisplayName="If Business or technical?" sap:VirtualizedContainerService.HintSize="684.8,1734.4" sap2010:WorkflowViewState.IdRef="If_2">
                         <If.Condition>
                           <InArgument x:TypeArguments="x:Boolean">
                             <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_29">exception is ArgumentException</CSharpValue>
                           </InArgument>
                         </If.Condition>
                         <If.Then>
-                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,508" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,786.4" sap2010:WorkflowViewState.IdRef="Sequence_10">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -613,11 +732,23 @@
                                 </InArgument>
                               </ui:LogMessage.Message>
                             </ui:LogMessage>
-                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,99.2" sap2010:WorkflowViewState.IdRef="Comment_5" Text="// 5.5c: LogBusinessEvent ComplaintRowSkipped&#xA;&#xA;" />
+                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Comment_5" Text="// 5.5c: LogBusinessEvent ComplaintRowSkipped&#xA;&#xA;" />
+                            <uc:LogBusinessEvent sap:VirtualizedContainerService.HintSize="416,269.6" sap2010:WorkflowViewState.IdRef="LogBusinessEvent_2" in_Event="ComplaintRowSkipped" in_Process="ConsumerComplaints">
+                              <uc:LogBusinessEvent.in_Data>
+                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+                                  <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_64">new Dictionary&lt;string, object&gt; { { "Row", dt_FormResponses.Rows.IndexOf(CurrentRow) + 2 }, { "Error", exception.Message + (exception.InnerException != null ? " &lt;- " + exception.InnerException.Message : "") } }</CSharpValue>
+                                </InArgument>
+                              </uc:LogBusinessEvent.in_Data>
+                              <uc:LogBusinessEvent.in_TransactionId>
+                                <InArgument x:TypeArguments="x:String">
+                                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_63">string.IsNullOrEmpty(complaintId) ? "row " + (dt_FormResponses.Rows.IndexOf(CurrentRow) + 2) : complaintId</CSharpValue>
+                                </InArgument>
+                              </uc:LogBusinessEvent.in_TransactionId>
+                            </uc:LogBusinessEvent>
                           </Sequence>
                         </If.Then>
                         <If.Else>
-                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,508" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,786.4" sap2010:WorkflowViewState.IdRef="Sequence_11">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -643,7 +774,19 @@
                                 </InArgument>
                               </ui:LogMessage.Message>
                             </ui:LogMessage>
-                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,99.2" sap2010:WorkflowViewState.IdRef="Comment_4" Text="// 5.5c: LogBusinessEvent ComplaintRowFailed&#xA;" />
+                            <ui:Comment sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Comment_4" Text="// 5.5c: LogBusinessEvent ComplaintRowFailed&#xA;" />
+                            <uc:LogBusinessEvent sap:VirtualizedContainerService.HintSize="416,269.6" sap2010:WorkflowViewState.IdRef="LogBusinessEvent_3" in_Event="ComplaintRowFailed" in_Process="ConsumerComplaints">
+                              <uc:LogBusinessEvent.in_Data>
+                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+                                  <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_65">new Dictionary&lt;string, object&gt; { { "Row", dt_FormResponses.Rows.IndexOf(CurrentRow) + 2 }, { "ErrorType", exception.GetType().Name }, { "Error", exception.Message + (exception.InnerException != null ? " &lt;- " + exception.InnerException.Message : "") } }</CSharpValue>
+                                </InArgument>
+                              </uc:LogBusinessEvent.in_Data>
+                              <uc:LogBusinessEvent.in_TransactionId>
+                                <InArgument x:TypeArguments="x:String">
+                                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_66">string.IsNullOrEmpty(complaintId) ? "row " + (dt_FormResponses.Rows.IndexOf(CurrentRow) + 2) : complaintId</CSharpValue>
+                                </InArgument>
+                              </uc:LogBusinessEvent.in_TransactionId>
+                            </uc:LogBusinessEvent>
                           </Sequence>
                         </If.Else>
                       </If>
@@ -670,7 +813,7 @@
         </InArgument>
       </ui:ForEachRow.DataTable>
     </ui:ForEachRow>
-    <Sequence DisplayName="Finish" sap:VirtualizedContainerService.HintSize="755.2,356.8" sap2010:WorkflowViewState.IdRef="Sequence_12">
+    <Sequence DisplayName="Finish" sap:VirtualizedContainerService.HintSize="755.2,725.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -683,7 +826,37 @@
           </InArgument>
         </ui:LogMessage.Message>
       </ui:LogMessage>
-      <ui:Comment sap:VirtualizedContainerService.HintSize="616,99.2" sap2010:WorkflowViewState.IdRef="Comment_6" Text="// 5.5c: If failedCount &gt; 0 → Throw (job Faulted)&#xA;&#xA;" />
+      <ui:Comment sap:VirtualizedContainerService.HintSize="616,108" sap2010:WorkflowViewState.IdRef="Comment_6" Text="// 5.5c: If failedCount &gt; 0 → Throw (job Faulted)&#xA;&#xA;" />
+      <If DisplayName="If Any technical failures?" sap:VirtualizedContainerService.HintSize="616,360" sap2010:WorkflowViewState.IdRef="If_3">
+        <If.Condition>
+          <InArgument x:TypeArguments="x:Boolean">
+            <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_67">failedCount &gt; 0</CSharpValue>
+          </InArgument>
+        </If.Condition>
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+              <InArgument x:TypeArguments="s:Exception">
+                <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_68">new Exception(failedCount + " complaint row(s) failed technically, see ComplaintRowFailed events")</CSharpValue>
+              </InArgument>
+            </Throw>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_15">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Sequence>
+        </If.Else>
+      </If>
     </Sequence>
   </Sequence>
 </Activity>
