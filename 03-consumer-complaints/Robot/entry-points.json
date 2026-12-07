@@ -87,7 +87,69 @@
     {
       "filePath": "SaveAssessment.xaml",
       "uniqueId": "8d3e2d21-c488-4220-85ec-9b236178807d",
-      "type": "process"
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_ComplaintId": {
+            "type": "string"
+          },
+          "in_Conformity": {
+            "type": "string"
+          },
+          "in_Regime": {
+            "type": "string"
+          },
+          "in_Materiality": {
+            "type": "string"
+          },
+          "in_RecommendedRemedy": {
+            "type": "string"
+          },
+          "in_NextStep": {
+            "type": "string"
+          },
+          "in_WithinLiabilityPeriod": {
+            "type": "boolean"
+          },
+          "in_Escalated": {
+            "type": "boolean"
+          },
+          "in_LegalBasis": {
+            "type": "string"
+          },
+          "in_ExpertAnswer": {
+            "type": "string"
+          },
+          "in_MemoryUsed": {
+            "type": "boolean"
+          },
+          "in_RelatedComplaintId": {
+            "type": "string"
+          },
+          "in_Summary": {
+            "type": "string"
+          },
+          "in_Relation": {
+            "type": "string"
+          },
+          "in_ReplyBody": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_ReplyDraftId": {
+            "type": "string"
+          },
+          "out_DraftStatus": {
+            "type": "string"
+          }
+        }
+      }
     },
     {
       "filePath": "SyncLegalIndex.xaml",

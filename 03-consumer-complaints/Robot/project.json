@@ -81,6 +81,14 @@
         "testCaseType": "TestCase",
         "executionTemplateInvokeIsolated": false,
         "fileName": "Tests\\ComputeLiability_Test.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "c1a2a569-b097-4667-9bd8-923a26a8068d",
+        "dataVariationFilePath": ".variations\\ValidateAssessment.json",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\ValidateAssessment_Test.xaml"
       }
     ],
     "saveToCloud": false
