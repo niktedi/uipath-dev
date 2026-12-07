@@ -92,22 +92,34 @@
         "type": "object",
         "properties": {
           "in_ComplaintId": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"CC-20261206-165658-89C5\"",
+            "default": "CC-20261206-165658-89C5"
           },
           "in_Conformity": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"NonConforming\"",
+            "default": "NonConforming"
           },
           "in_Regime": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"ConsumerNonConformity\"",
+            "default": "ConsumerNonConformity"
           },
           "in_Materiality": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"NotApplicable\"",
+            "default": "NotApplicable"
           },
           "in_RecommendedRemedy": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"Replacement\"",
+            "default": "Replacement"
           },
           "in_NextStep": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"AcceptAndReplace\"",
+            "default": "AcceptAndReplace"
           },
           "in_WithinLiabilityPeriod": {
             "type": "boolean"
@@ -128,13 +140,19 @@
             "type": "string"
           },
           "in_Summary": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"Test\"",
+            "default": "Test"
           },
           "in_Relation": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"None\"",
+            "default": "None"
           },
           "in_ReplyBody": {
-            "type": "string"
+            "type": "string",
+            "x-default-expression": "\"Szanowna Pani Anno,\\n\\ndziękujemy za zgłoszenie.\\nTo jest druga linia.\"",
+            "default": "Szanowna Pani Anno,\n\ndziękujemy za zgłoszenie.\nTo jest druga linia."
           }
         },
         "required": []
