@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="SaveAssessment" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ug="clr-namespace:UipathDev_Shared.Google;assembly=UipathDev.Shared" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugae="clr-namespace:UiPath.GSuite.Activities.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugage="clr-namespace:UiPath.GSuite.Activities.Gmail.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugagf="clr-namespace:UiPath.GSuite.Activities.Gmail.Filters;assembly=UiPath.GSuite.Activities" xmlns:ugagm="clr-namespace:UiPath.GSuite.Activities.Gmail.Models;assembly=UiPath.GSuite.Activities" xmlns:ugm="clr-namespace:UiPath.GSuite.Models;assembly=UiPath.GSuite" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:un="clr-namespace:UipathDev_Shared.Notify;assembly=UipathDev.Shared" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="SaveAssessment" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uc="clr-namespace:UipathDev_Shared.Common;assembly=UipathDev.Shared" xmlns:ug="clr-namespace:UipathDev_Shared.Google;assembly=UipathDev.Shared" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugae="clr-namespace:UiPath.GSuite.Activities.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugage="clr-namespace:UiPath.GSuite.Activities.Gmail.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugagf="clr-namespace:UiPath.GSuite.Activities.Gmail.Filters;assembly=UiPath.GSuite.Activities" xmlns:ugagm="clr-namespace:UiPath.GSuite.Activities.Gmail.Models;assembly=UiPath.GSuite.Activities" xmlns:ugm="clr-namespace:UiPath.GSuite.Models;assembly=UiPath.GSuite" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:un="clr-namespace:UipathDev_Shared.Notify;assembly=UipathDev.Shared" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_DraftStatus" Type="OutArgument(x:String)" />
     <x:Property Name="out_ReplyDraftId" Type="OutArgument(x:String)" />
@@ -18,51 +18,6 @@
     <x:Property Name="in_Regime" Type="InArgument(x:String)" />
     <x:Property Name="in_ComplaintId" Type="InArgument(x:String)" />
   </x:Members>
-  <this:SaveAssessment.in_ReplyBody>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_75">"Szanowna Pani Anno,\n\ndziękujemy za zgłoszenie.\nTo jest druga linia."</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_ReplyBody>
-  <this:SaveAssessment.in_Summary>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_34">"Test"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_Summary>
-  <this:SaveAssessment.in_Relation>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">"None"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_Relation>
-  <this:SaveAssessment.in_NextStep>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_38">"AcceptAndReplace"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_NextStep>
-  <this:SaveAssessment.in_RecommendedRemedy>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_31">"Replacement"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_RecommendedRemedy>
-  <this:SaveAssessment.in_Materiality>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_30">"NotApplicable"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_Materiality>
-  <this:SaveAssessment.in_Conformity>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_29">"NonConforming"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_Conformity>
-  <this:SaveAssessment.in_Regime>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_28">"ConsumerNonConformity"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_Regime>
-  <this:SaveAssessment.in_ComplaintId>
-    <InArgument x:TypeArguments="x:String">
-      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">"CC-20261206-165658-89C5"</CSharpValue>
-    </InArgument>
-  </this:SaveAssessment.in_ComplaintId>
   <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
@@ -128,6 +83,22 @@
       <x:String>UiPath.GSuite</x:String>
       <x:String>UipathDev_Shared.Notify</x:String>
       <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UipathDev_Shared.Common</x:String>
+      <x:String>UiPath.Sdk.Activities.Design.ViewModels</x:String>
+      <x:String>UiPath.Sdk.Activities.Design.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Web.Activities.ViewModels</x:String>
+      <x:String>UiPath.Web.Activities.ViewModels.Models</x:String>
+      <x:String>UiPath.Web.Activities.RulesLibrary</x:String>
+      <x:String>UiPath.Activities.Presentation.Editors</x:String>
+      <x:String>UiPath.Web.Activities.Design</x:String>
+      <x:String>UiPath.Web.Activities.Design.ViewModel</x:String>
+      <x:String>UiPath.Web.Activities.Design.Utils</x:String>
+      <x:String>UiPath.Web.Activities.Design.REST</x:String>
+      <x:String>UiPath.Web.Activities.Design.Properties</x:String>
+      <x:String>UiPath.Web.Activities.Design.Converters</x:String>
+      <x:String>Newtonsoft.Json</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -204,10 +175,19 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.RulesLibrary</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities.Design</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SaveAssessment" sap:VirtualizedContainerService.HintSize="685.2,6154.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SaveAssessment" sap:VirtualizedContainerService.HintSize="685.2,7679.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="rowsInserted" />
+      <Variable x:TypeArguments="x:Int32" Name="rowsUpdated" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Assessment" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="assessmentValues" />
+      <Variable x:TypeArguments="s:String[]" Name="assessmentColumns" />
       <Variable x:TypeArguments="x:String" Name="replyTemplate" />
       <Variable x:TypeArguments="x:String" Name="serviceContact" />
       <Variable x:TypeArguments="ugm:GmailMessage" Name="sentReply" />
@@ -844,12 +824,126 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="548.8,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info">
-      <ui:LogMessage.Message>
-        <InArgument x:TypeArguments="x:Object">
-          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_74">"status=" + out_DraftStatus + " | id=" + out_ReplyDraftId</CSharpValue>
+    <ui:MultipleAssign DisplayName="Prepare assessment row" sap:VirtualizedContainerService.HintSize="548.8,180" sap2010:WorkflowViewState.IdRef="MultipleAssign_7">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_15">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="s:String[]">
+                <CSharpReference x:TypeArguments="s:String[]" sap2010:WorkflowViewState.IdRef="CSharpReference`1_33">assessmentColumns</CSharpReference>
+              </OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="s:String[]">
+                <CSharpValue x:TypeArguments="s:String[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_76">new[] { "ComplaintId", "ReceivedAt", "OrderId", "CustomerEmail", "Regime", "Conformity", "Materiality", "CustomerDemand", "RecommendedRemedy", "NextStep", "ResponseDueDate", "WithinLiabilityPeriod", "LegalBasis", "Escalated", "ExpertAnswer", "MemoryUsed", "RelatedComplaintId", "Relation", "Summary", "ReplySubject", "ReplyDraftId", "AssessedAt" }</CSharpValue>
+              </InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_16">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">
+                <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_34">assessmentValues</CSharpReference>
+              </OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">
+                <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_77">new Dictionary&lt;string, string&gt; { {"ComplaintId", complaintId}, {"ReceivedAt", Convert.ToString(ackRow["ReceivedAt"]).Trim()}, {"OrderId", Convert.ToString(ackRow["OrderId"]).Trim()}, {"CustomerEmail", customerEmail}, {"Regime", (in_Regime ?? "").Trim()}, {"Conformity", (in_Conformity ?? "").Trim()}, {"Materiality", (in_Materiality ?? "").Trim()}, {"CustomerDemand", Convert.ToString(ackRow["CustomerDemand"]).Trim()}, {"RecommendedRemedy", (in_RecommendedRemedy ?? "").Trim()}, {"NextStep", (in_NextStep ?? "").Trim()}, {"ResponseDueDate", Convert.ToString(ackRow["ResponseDueDate"]).Trim()}, {"WithinLiabilityPeriod", in_WithinLiabilityPeriod ? "true" : "false"}, {"LegalBasis", string.Join("; ", (in_LegalBasis ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(s =&gt; s.Trim()).Where(s =&gt; s != "").Distinct())}, {"Escalated", in_Escalated ? "true" : "false"}, {"ExpertAnswer", (in_ExpertAnswer ?? "").Trim()}, {"MemoryUsed", in_MemoryUsed ? "true" : "false"}, {"RelatedComplaintId", relatedId}, {"Relation", (in_Relation ?? "").Trim()}, {"Summary", (in_Summary ?? "").Trim()}, {"ReplySubject", subject}, {"ReplyDraftId", out_ReplyDraftId}, {"AssessedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)} }</CSharpValue>
+              </InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <Assign sap:VirtualizedContainerService.HintSize="548.8,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">
+          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_35">dt_Assessment</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_78">new DataTable()</CSharpValue>
         </InArgument>
-      </ui:LogMessage.Message>
-    </ui:LogMessage>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each columnName" sap:VirtualizedContainerService.HintSize="548.8,401.6" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="columnName" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,271.2" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="416,211.2" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1">
+              <ui:AddDataColumn.ColumnName>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_80">columnName</CSharpValue>
+                </InArgument>
+              </ui:AddDataColumn.ColumnName>
+              <ui:AddDataColumn.DataTable>
+                <InArgument x:TypeArguments="sd:DataTable">
+                  <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_81">dt_Assessment</CSharpValue>
+                </InArgument>
+              </ui:AddDataColumn.DataTable>
+            </ui:AddDataColumn>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_79">assessmentColumns</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+    </ui:ForEach>
+    <ui:AddDataRow DataRow="{x:Null}" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="548.8,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+      <ui:AddDataRow.ArrayRow>
+        <InArgument x:TypeArguments="s:Object[]">
+          <CSharpValue x:TypeArguments="s:Object[]" sap2010:WorkflowViewState.IdRef="CSharpValue`1_82">assessmentColumns.Select(c =&gt; (object)assessmentValues[c]).ToArray()</CSharpValue>
+        </InArgument>
+      </ui:AddDataRow.ArrayRow>
+      <ui:AddDataRow.DataTable>
+        <InOutArgument x:TypeArguments="sd:DataTable">
+          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_36">dt_Assessment</CSharpReference>
+        </InOutArgument>
+      </ui:AddDataRow.DataTable>
+    </ui:AddDataRow>
+    <ug:SheetsUpsertByKey sap:VirtualizedContainerService.HintSize="548.8,444.8" sap2010:WorkflowViewState.IdRef="SheetsUpsertByKey_1" Write_Range="9fa4a06e-cd40-4b26-adfe-8673ffea53c2" in_KeyColumn="ComplaintId" in_SheetName="Assessments">
+      <ug:SheetsUpsertByKey.in_Data>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_84">dt_Assessment</CSharpValue>
+        </InArgument>
+      </ug:SheetsUpsertByKey.in_Data>
+      <ug:SheetsUpsertByKey.in_SpreadsheetId>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_83">sheetId</CSharpValue>
+        </InArgument>
+      </ug:SheetsUpsertByKey.in_SpreadsheetId>
+      <ug:SheetsUpsertByKey.out_RowsInserted>
+        <OutArgument x:TypeArguments="x:Int32">
+          <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_38">rowsInserted</CSharpReference>
+        </OutArgument>
+      </ug:SheetsUpsertByKey.out_RowsInserted>
+      <ug:SheetsUpsertByKey.out_RowsUpdated>
+        <OutArgument x:TypeArguments="x:Int32">
+          <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_37">rowsUpdated</CSharpReference>
+        </OutArgument>
+      </ug:SheetsUpsertByKey.out_RowsUpdated>
+    </ug:SheetsUpsertByKey>
+    <uc:LogBusinessEvent sap:VirtualizedContainerService.HintSize="548.8,269.6" sap2010:WorkflowViewState.IdRef="LogBusinessEvent_1" in_Event="AssessmentSaved" in_Process="ConsumerComplaints">
+      <uc:LogBusinessEvent.in_Data>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_86">new Dictionary&lt;string, object&gt; { {"NextStep", (in_NextStep ?? "").Trim()}, {"Escalated", in_Escalated}, {"Relation", (in_Relation ?? "").Trim()}, {"DraftStatus", out_DraftStatus}, {"RowInserted", rowsInserted &gt; 0} }</CSharpValue>
+        </InArgument>
+      </uc:LogBusinessEvent.in_Data>
+      <uc:LogBusinessEvent.in_TransactionId>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_85">complaintId</CSharpValue>
+        </InArgument>
+      </uc:LogBusinessEvent.in_TransactionId>
+    </uc:LogBusinessEvent>
   </Sequence>
 </Activity>

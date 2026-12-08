@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="GetOrder" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uc="clr-namespace:UipathDev_Shared.Common;assembly=UipathDev.Shared" xmlns:ug="clr-namespace:UipathDev_Shared.Google;assembly=UipathDev.Shared" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="GetOrder" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uc="clr-namespace:UipathDev_Shared.Common;assembly=UipathDev.Shared" xmlns:ug="clr-namespace:UipathDev_Shared.Google;assembly=UipathDev.Shared" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugae="clr-namespace:UiPath.GSuite.Activities.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugage="clr-namespace:UiPath.GSuite.Activities.Gmail.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugagf="clr-namespace:UiPath.GSuite.Activities.Gmail.Filters;assembly=UiPath.GSuite.Activities" xmlns:ugagm="clr-namespace:UiPath.GSuite.Activities.Gmail.Models;assembly=UiPath.GSuite.Activities" xmlns:ugm="clr-namespace:UiPath.GSuite.Models;assembly=UiPath.GSuite" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_RelatedComplaints" Type="OutArgument(x:String)" />
     <x:Property Name="out_RelatedCount" Type="OutArgument(x:Int32)" />
@@ -88,6 +88,18 @@
       <x:String>UiPath.Web.Activities.Design.Converters</x:String>
       <x:String>Newtonsoft.Json</x:String>
       <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.GSuite.Models</x:String>
+      <x:String>UiPath.Shared.Api.Google.Gmail.Contracts</x:String>
+      <x:String>UiPath.Shared.Api.Google.Gmail.Models</x:String>
+      <x:String>UiPath.GSuite.Activities.Gmail.Models</x:String>
+      <x:String>UiPath.GSuite.Activities.Gmail.Enums</x:String>
+      <x:String>UiPath.GSuite.Activities.Enums</x:String>
+      <x:String>UiPath.GSuite.Activities.Gmail.Filters</x:String>
+      <x:String>UiPath.GSuite.Activities.Filters</x:String>
+      <x:String>UiPath.GSuite.Gmail.Enums</x:String>
+      <x:String>UiPath.Productivity.Activities.Contracts</x:String>
+      <x:String>UiPath.GSuite</x:String>
+      <x:String>System.Globalization</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -170,8 +182,11 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GetOrder" sap:VirtualizedContainerService.HintSize="685.2,4587.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GetOrder" sap:VirtualizedContainerService.HintSize="685.2,5128.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="relatedReplyInfo" />
+      <Variable x:TypeArguments="ugm:GmailMessage" Name="relatedReply" />
+      <Variable x:TypeArguments="scg:List(ugm:GmailMessage)" Name="relatedSent" />
       <Variable x:TypeArguments="scg:List(sd:DataRow)" Name="relatedRows" />
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="nextStepById" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_Assessments" />
@@ -592,7 +607,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:Comment sap:VirtualizedContainerService.HintSize="684.8,108" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// 6.3: related complaints from Acknowledgements&#xD;&#xA;" />
+    <ui:Comment sap:VirtualizedContainerService.HintSize="684.8,108" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// 6.3: related complaints from Acknowledgements&#xA;" />
     <ug:SheetsReadTable out_RowCount="{x:Null}" DisplayName="Read acknowledgements" sap:VirtualizedContainerService.HintSize="684.8,444.8" sap2010:WorkflowViewState.IdRef="SheetsReadTable_2" Read_Range="9fa4a06e-cd40-4b26-adfe-8673ffea53c2" in_HasHeaders="True" in_SheetName="Acknowledgements">
       <ug:SheetsReadTable.in_Range>
         <InArgument x:TypeArguments="x:String">
@@ -651,14 +666,15 @@
         </InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For each earlier complaint" sap:VirtualizedContainerService.HintSize="684.8,456" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+    <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For each earlier complaint" sap:VirtualizedContainerService.HintSize="684.8,997.6" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="relatedRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,325.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,867.2" sap2010:WorkflowViewState.IdRef="Sequence_5">
             <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="relatedReplyText" />
               <Variable x:TypeArguments="x:String" Name="relatedDescription" />
               <Variable x:TypeArguments="x:String" Name="relatedNextStep" />
               <Variable x:TypeArguments="x:String" Name="relatedId" />
@@ -668,7 +684,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,265.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+            <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,242.4" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_28">
@@ -707,27 +723,143 @@
                       </InArgument>
                     </ui:AssignOperation.Value>
                   </ui:AssignOperation>
-                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_31">
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_36">
                     <ui:AssignOperation.To>
                       <OutArgument x:TypeArguments="x:String">
-                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_43">out_RelatedComplaints</CSharpReference>
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_46">relatedDescription</CSharpReference>
                       </OutArgument>
                     </ui:AssignOperation.To>
                     <ui:AssignOperation.Value>
                       <InArgument x:TypeArguments="x:String">
-                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_51">(out_RelatedComplaints == "" ? "" : out_RelatedComplaints + "\n") + string.Join(" | ", new string[] { relatedId, Convert.ToString(relatedRow["ReceivedAt"]).Trim(), Convert.ToString(relatedRow["CustomerDemand"]).Trim(), relatedNextStep != "" ? "assessed: " + relatedNextStep : "not assessed yet", relatedDescription.Length &gt; 500 ? relatedDescription.Substring(0, 500) + "…" : relatedDescription })</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_55">relatedDescription.Length &gt; 500 ? relatedDescription.Substring(0, 500) + "…" : relatedDescription</CSharpValue>
                       </InArgument>
                     </ui:AssignOperation.Value>
                   </ui:AssignOperation>
-                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_34">
+                </scg:List>
+              </ui:MultipleAssign.AssignOperations>
+            </ui:MultipleAssign>
+            <uga:GetEmailListConnections ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" CurrentIndex="{x:Null}" FolderIdBackup="{x:Reference __ReferenceID0}" ManualEntryFolder="{x:Null}" QueryFilter="{x:Null}" AllLabels="W3siSWQiOiJDSEFUIiwiTmFtZSI6IkNIQVQiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IlNFTlQiLCJOYW1lIjoiU0VOVCIsIlR5cGUiOiJzeXN0ZW0ifSx7IklkIjoiSU5CT1giLCJOYW1lIjoiSU5CT1giLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IklNUE9SVEFOVCIsIk5hbWUiOiJJTVBPUlRBTlQiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IlRSQVNIIiwiTmFtZSI6IlRSQVNIIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJEUkFGVCIsIk5hbWUiOiJEUkFGVCIsIlR5cGUiOiJzeXN0ZW0ifSx7IklkIjoiU1BBTSIsIk5hbWUiOiJTUEFNIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJDQVRFR09SWV9GT1JVTVMiLCJOYW1lIjoiQ0FURUdPUllfRk9SVU1TIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJDQVRFR09SWV9VUERBVEVTIiwiTmFtZSI6IkNBVEVHT1JZX1VQREFURVMiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IkNBVEVHT1JZX1BFUlNPTkFMIiwiTmFtZSI6IkNBVEVHT1JZX1BFUlNPTkFMIiwiVHlwZSI6InN5c3RlbSJ9LHsiSWQiOiJDQVRFR09SWV9QUk9NT1RJT05TIiwiTmFtZSI6IkNBVEVHT1JZX1BST01PVElPTlMiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IkNBVEVHT1JZX1NPQ0lBTCIsIk5hbWUiOiJDQVRFR09SWV9TT0NJQUwiLCJUeXBlIjoic3lzdGVtIn0seyJJZCI6IlNUQVJSRUQiLCJOYW1lIjoiU1RBUlJFRCIsIlR5cGUiOiJzeXN0ZW0ifSx7IklkIjoiVU5SRUFEIiwiTmFtZSI6IlVOUkVBRCIsIlR5cGUiOiJzeXN0ZW0ifSx7IklkIjoiTGFiZWxfMTU0OTI4MDMzNjA3ODE1ODU5NCIsIk5hbWUiOiJBUFwvVmVuZG9yUXVlc3Rpb24iLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF8zNDc0MDI2NTMwNzAyNzEyMTYiLCJOYW1lIjoiQVBcL090aGVyIiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfMzQ4NDE2NDE4MjEzNTcyNDYxMyIsIk5hbWUiOiJBUCIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzM4MDU5NzkwODU0MTc5MjYyMTYiLCJOYW1lIjoiQVBcL0ludm9pY2UiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF81MjUyMjkzMjk3MTI2MTk5NDM5IiwiTmFtZSI6IkFQXC9OZWVkcy1odW1hbiIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzczNzUyMTc2NjcwMTI5OTYxNzkiLCJOYW1lIjoiQVBcL05ldyIsIlR5cGUiOiJ1c2VyIn0seyJJZCI6IkxhYmVsXzg0ODE0NjkzNDgwMjY2Nzg4NTAiLCJOYW1lIjoiQVBcL0JhbmtEZXRhaWxzQ2hhbmdlIiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfODY0OTg4MjUzMjA5NTEzMTg5OCIsIk5hbWUiOiJBUFwvUGF5bWVudFJlbWluZGVyIiwiVHlwZSI6InVzZXIifSx7IklkIjoiTGFiZWxfODY4NTY3NDMzNjY1MzQ0OTUwNSIsIk5hbWUiOiJBUFwvUmVqZWN0ZWQiLCJUeXBlIjoidXNlciJ9LHsiSWQiOiJMYWJlbF84ODQ0NTQzNzg0NDcyNTg4NTAyIiwiTmFtZSI6IkFQXC9Qcm9jZXNzZWQiLCJUeXBlIjoidXNlciJ9XQ==" AuthScopesInvalid="False" BrowserFolder="Sent" BrowserFolderLabelId="SENT" ConnectionId="bc15d384-8cf7-4056-91da-3cb7d8f441a3" DisplayName="Get Email List" FilterSelectionMode="ConditionBuilder" FolderInputSelectionMode="Browse" sap:VirtualizedContainerService.HintSize="478.4,236.8" sap2010:WorkflowViewState.IdRef="GetEmailListConnections_1" ImportantOnly="False" IncludeAttachmentsMode="None" IncludeSubfolders="False" MarkAsRead="False" MaxResults="10" StarredOnly="False" UnreadOnly="False" UseConnectionService="True" WithAttachmentsOnly="False">
+              <uga:GetEmailListConnections.EmailList>
+                <OutArgument x:TypeArguments="scg:List(ugm:GmailMessage)">
+                  <CSharpReference x:TypeArguments="scg:List(ugm:GmailMessage)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_47">relatedSent</CSharpReference>
+                </OutArgument>
+              </uga:GetEmailListConnections.EmailList>
+              <uga:GetEmailListConnections.Filter>
+                <ugagf:MailFilterCollection LogicalOperator="And">
+                  <ugagf:MailFilterCollection.Filters>
+                    <ugagf:MailFilterElement DateEqualsFilter="{x:Null}" Values="{x:Null}" CollectionFilterOperator="In" Criteria="Subject" DateOperator="NewerThan" StringOperator="Contains">
+                      <ugagf:MailFilterElement.Value>
+                        <InArgument x:TypeArguments="x:String">
+                          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_56">relatedId</CSharpValue>
+                        </InArgument>
+                      </ugagf:MailFilterElement.Value>
+                    </ugagf:MailFilterElement>
+                  </ugagf:MailFilterCollection.Filters>
+                </ugagf:MailFilterCollection>
+              </uga:GetEmailListConnections.Filter>
+              <uga:GetEmailListConnections.FilterSelectionBackup>
+                <usau:BackupSlot x:TypeArguments="ugae:FilterMode" StoredValue="ConditionBuilder">
+                  <usau:BackupSlot.BackupValues>
+                    <scg:Dictionary x:TypeArguments="ugae:FilterMode, scg:List(x:Object)" />
+                  </usau:BackupSlot.BackupValues>
+                </usau:BackupSlot>
+              </uga:GetEmailListConnections.FilterSelectionBackup>
+              <uga:GetEmailListConnections.Folder>
+                <ugagm:FolderArgument ConnectionDescriptor="{x:Null}" ConnectionKey="{x:Null}" ManualEntryFolderName="{x:Null}" BrowserFolderId="SENT" BrowserFolderName="Sent" InputMode="Browse">
+                  <ugagm:FolderArgument.Backup>
+                    <usau:BackupSlot x:TypeArguments="ugage:FolderInputMode" x:Name="__ReferenceID0" StoredValue="Browse">
+                      <usau:BackupSlot.BackupValues>
+                        <scg:Dictionary x:TypeArguments="ugage:FolderInputMode, scg:List(x:Object)" />
+                      </usau:BackupSlot.BackupValues>
+                    </usau:BackupSlot>
+                  </ugagm:FolderArgument.Backup>
+                </ugagm:FolderArgument>
+              </uga:GetEmailListConnections.Folder>
+            </uga:GetEmailListConnections>
+            <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,328" sap2010:WorkflowViewState.IdRef="MultipleAssign_4">
+              <ui:MultipleAssign.AssignOperations>
+                <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_37">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="ugm:GmailMessage">
+                        <CSharpReference x:TypeArguments="ugm:GmailMessage" sap2010:WorkflowViewState.IdRef="CSharpReference`1_48">relatedReply</CSharpReference>
+                      </OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="ugm:GmailMessage">
+                        <CSharpValue x:TypeArguments="ugm:GmailMessage" sap2010:WorkflowViewState.IdRef="CSharpValue`1_57">relatedSent.FirstOrDefault(m =&gt; (m.Subject ?? "").Trim() == "Reklamacja " + relatedId + " — odpowiedź")</CSharpValue>
+                      </InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_38">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_49">relatedReplyInfo</CSharpReference>
+                      </OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_76">relatedReply == null ? "reply: not sent yet" : "reply: sent " + (relatedReply.SentDateTime.HasValue ? TimeZoneInfo.ConvertTimeFromUtc(relatedReply.SentDateTime.Value, TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time")).ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) : "unknown date")</CSharpValue>
+                      </InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_39">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_50">relatedReplyText</CSharpReference>
+                      </OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_59">relatedReply == null ? "" : (string.IsNullOrEmpty(relatedReply.BodyAsHtml) ? (relatedReply.Body ?? "") : relatedReply.BodyAsHtml)</CSharpValue>
+                      </InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_40">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_51">relatedReplyText</CSharpReference>
+                      </OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_60">Regex.Replace(System.Net.WebUtility.HtmlDecode(Regex.Replace(relatedReplyText, "&lt;[^&gt;]+&gt;", " ")), @"\s+", " ").Trim()</CSharpValue>
+                      </InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_41">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_52">relatedReplyText</CSharpReference>
+                      </OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_61">relatedReplyText.Length &gt; 500 ? relatedReplyText.Substring(0, 500) + "…" : relatedReplyText</CSharpValue>
+                      </InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_42">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_53">out_RelatedComplaints</CSharpReference>
+                      </OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_62" xml:space="preserve">string.Concat(new string[] { out_RelatedComplaints, out_RelatedComplaints == "" ? "" : "\n", relatedId, " | ", Convert.ToString(relatedRow["ReceivedAt"]).Trim(), " | ", Convert.ToString(relatedRow["CustomerDemand"]).Trim(), " | ", relatedNextStep != "" ? "assessed: " + relatedNextStep : "not assessed yet", " | ", relatedReplyInfo, "\n  description: ", relatedDescription, relatedReplyText != "" ? "\n  reply text: " + relatedReplyText : "" })</CSharpValue>
+                      </InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_43">
                     <ui:AssignOperation.To>
                       <OutArgument x:TypeArguments="x:Int32">
-                        <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_44">out_RelatedCount</CSharpReference>
+                        <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_54">out_RelatedCount</CSharpReference>
                       </OutArgument>
                     </ui:AssignOperation.To>
                     <ui:AssignOperation.Value>
                       <InArgument x:TypeArguments="x:Int32">
-                        <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_52">out_RelatedCount + 1</CSharpValue>
+                        <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_63">out_RelatedCount + 1</CSharpValue>
                       </InArgument>
                     </ui:AssignOperation.Value>
                   </ui:AssignOperation>

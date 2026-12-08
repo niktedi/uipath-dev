@@ -210,6 +210,159 @@
       }
     },
     {
+      "activityDisplayName": "Get Email List",
+      "activityId": "GetEmailListConnections_1",
+      "resource": "Connection",
+      "key": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+      "id": "Connectionbc15d384-8cf7-4056-91da-3cb7d8f441a3bc15d384-8cf7-4056-91da-3cb7d8f441a3False",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "bc15d384-8cf7-4056-91da-3cb7d8f441a3",
+          "isExpression": false,
+          "displayName": "Connection",
+          "description": "The connection to be used"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "Connector": "uipath-google-gmail",
+        "UseConnectionService": "True"
+      }
+    },
+    {
+      "activityDisplayName": "Get Email List",
+      "activityId": "GetEmailListConnections_1",
+      "resource": "Property",
+      "key": "bc15d384-8cf7-4056-91da-3cb7d8f441a3.Get Email List",
+      "id": "Propertybc15d384-8cf7-4056-91da-3cb7d8f441a3.Get Email ListSentFalseSENTFalse",
+      "value": {
+        "ParentFolders[*].Name": {
+          "defaultValue": "Sent",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        },
+        "ParentFolders[*].ID": {
+          "defaultValue": "SENT",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.1",
+        "ActivityName": "Get Email List",
+        "ObjectName": "NormalizedMessage",
+        "DisplayLabel": "ParentFolders[*].Name",
+        "ParentResourceKey": "Connection.bc15d384-8cf7-4056-91da-3cb7d8f441a3"
+      }
+    },
+    {
+      "activityDisplayName": "Find drafts",
+      "activityId": "GetEmailListConnections_1",
+      "resource": "Property",
+      "key": "bc15d384-8cf7-4056-91da-3cb7d8f441a3.Find drafts",
+      "id": "Propertybc15d384-8cf7-4056-91da-3cb7d8f441a3.Find draftsDraftFalseDRAFTFalse",
+      "value": {
+        "ParentFolders[*].Name": {
+          "defaultValue": "Draft",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        },
+        "ParentFolders[*].ID": {
+          "defaultValue": "DRAFT",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.1",
+        "ActivityName": "Find drafts",
+        "ObjectName": "NormalizedMessage",
+        "DisplayLabel": "ParentFolders[*].Name",
+        "ParentResourceKey": "Connection.bc15d384-8cf7-4056-91da-3cb7d8f441a3"
+      }
+    },
+    {
+      "activityDisplayName": "Find sent",
+      "activityId": "GetEmailListConnections_2",
+      "resource": "Property",
+      "key": "bc15d384-8cf7-4056-91da-3cb7d8f441a3.Find sent",
+      "id": "Propertybc15d384-8cf7-4056-91da-3cb7d8f441a3.Find sentSentFalseSENTFalse",
+      "value": {
+        "ParentFolders[*].Name": {
+          "defaultValue": "Sent",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        },
+        "ParentFolders[*].ID": {
+          "defaultValue": "SENT",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.1",
+        "ActivityName": "Find sent",
+        "ObjectName": "NormalizedMessage",
+        "DisplayLabel": "ParentFolders[*].Name",
+        "ParentResourceKey": "Connection.bc15d384-8cf7-4056-91da-3cb7d8f441a3"
+      }
+    },
+    {
+      "activityDisplayName": "Find created draft",
+      "activityId": "GetEmailListConnections_3",
+      "resource": "Property",
+      "key": "bc15d384-8cf7-4056-91da-3cb7d8f441a3.Find created draft",
+      "id": "Propertybc15d384-8cf7-4056-91da-3cb7d8f441a3.Find created draftDraftFalseDRAFTFalse",
+      "value": {
+        "ParentFolders[*].Name": {
+          "defaultValue": "Draft",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        },
+        "ParentFolders[*].ID": {
+          "defaultValue": "DRAFT",
+          "isExpression": false,
+          "displayName": "Email folder or label",
+          "description": "The folder or label to get email messages from"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.1",
+        "ActivityName": "Find created draft",
+        "ObjectName": "NormalizedMessage",
+        "DisplayLabel": "ParentFolders[*].Name",
+        "ParentResourceKey": "Connection.bc15d384-8cf7-4056-91da-3cb7d8f441a3"
+      }
+    },
+    {
+      "activityDisplayName": "SheetsUpsertByKey",
+      "activityId": "SheetsUpsertByKey_1",
+      "resource": "Connection",
+      "key": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2SheetsUpsertByKey",
+      "id": "Connection9fa4a06e-cd40-4b26-adfe-8673ffea53c2SheetsUpsertByKey9fa4a06e-cd40-4b26-adfe-8673ffea53c2False",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "9fa4a06e-cd40-4b26-adfe-8673ffea53c2",
+          "isExpression": false,
+          "displayName": "uipath-google-sheets"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "UseConnectionService": "True",
+        "Connector": "uipath-google-sheets",
+        "CompilerActivityId": "WriteRangeConnections_1",
+        "CompilerActivityDisplayName": "Write Range"
+      }
+    },
+    {
       "activityDisplayName": "Ask model",
       "activityId": "ConnectorActivity_1",
       "resource": "Connection",

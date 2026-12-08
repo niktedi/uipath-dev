@@ -92,34 +92,22 @@
         "type": "object",
         "properties": {
           "in_ComplaintId": {
-            "type": "string",
-            "x-default-expression": "\"CC-20261206-165658-89C5\"",
-            "default": "CC-20261206-165658-89C5"
+            "type": "string"
           },
           "in_Conformity": {
-            "type": "string",
-            "x-default-expression": "\"NonConforming\"",
-            "default": "NonConforming"
+            "type": "string"
           },
           "in_Regime": {
-            "type": "string",
-            "x-default-expression": "\"ConsumerNonConformity\"",
-            "default": "ConsumerNonConformity"
+            "type": "string"
           },
           "in_Materiality": {
-            "type": "string",
-            "x-default-expression": "\"NotApplicable\"",
-            "default": "NotApplicable"
+            "type": "string"
           },
           "in_RecommendedRemedy": {
-            "type": "string",
-            "x-default-expression": "\"Replacement\"",
-            "default": "Replacement"
+            "type": "string"
           },
           "in_NextStep": {
-            "type": "string",
-            "x-default-expression": "\"AcceptAndReplace\"",
-            "default": "AcceptAndReplace"
+            "type": "string"
           },
           "in_WithinLiabilityPeriod": {
             "type": "boolean"
@@ -140,19 +128,13 @@
             "type": "string"
           },
           "in_Summary": {
-            "type": "string",
-            "x-default-expression": "\"Test\"",
-            "default": "Test"
+            "type": "string"
           },
           "in_Relation": {
-            "type": "string",
-            "x-default-expression": "\"None\"",
-            "default": "None"
+            "type": "string"
           },
           "in_ReplyBody": {
-            "type": "string",
-            "x-default-expression": "\"Szanowna Pani Anno,\\n\\ndziękujemy za zgłoszenie.\\nTo jest druga linia.\"",
-            "default": "Szanowna Pani Anno,\n\ndziękujemy za zgłoszenie.\nTo jest druga linia."
+            "type": "string"
           }
         },
         "required": []
