@@ -154,7 +154,24 @@
     {
       "filePath": "SyncLegalIndex.xaml",
       "uniqueId": "1ed91f65-de59-4ead-8ecb-d93ab320abfd",
-      "type": "process"
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_IndexName": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_Status": {
+            "type": "string"
+          }
+        }
+      }
     }
   ]
 }

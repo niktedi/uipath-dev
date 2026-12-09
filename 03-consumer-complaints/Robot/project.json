@@ -13,7 +13,7 @@
   "entitiesStores": [],
   "schemaVersion": "4.1",
   "studioVersion": "27.0.207.0",
-  "projectVersion": "0.4.2",
+  "projectVersion": "0.5.0",
   "runtimeOptions": {
     "autoDispose": false,
     "netFrameworkLazyLoading": false,

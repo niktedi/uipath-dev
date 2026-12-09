@@ -363,7 +363,27 @@
       }
     },
     {
-      "activityDisplayName": "Ask model",
+      "activityDisplayName": "Get Asset",
+      "activityId": "GetRobotAsset_1",
+      "resource": "asset",
+      "key": "uipath-dev.CC_LegalIndexName",
+      "id": "assetuipath-dev.CC_LegalIndexNameuipath-devFalseCC_LegalIndexNameFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "uipath-dev",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "CC_LegalIndexName",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Update Context Grounding Index",
       "activityId": "ConnectorActivity_1",
       "resource": "Connection",
       "key": "8e30513b-dda8-4b09-9ce1-58b06b9f0a5f",
@@ -378,7 +398,7 @@
         "UseConnectionService": "true",
         "BindingsVersion": "2.2",
         "Connector": "uipath-uipath-airdk",
-        "ActivityName": "Ask model"
+        "ActivityName": "Update Context Grounding Index"
       }
     }
   ]
