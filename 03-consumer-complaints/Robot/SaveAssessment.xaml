@@ -99,6 +99,7 @@
       <x:String>UiPath.Web.Activities.Design.Properties</x:String>
       <x:String>UiPath.Web.Activities.Design.Converters</x:String>
       <x:String>Newtonsoft.Json</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.CB06B9F0A5F_ecs_sub_search_Create.Bundle</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -179,6 +180,7 @@
       <AssemblyReference>UiPath.Web.Activities.RulesLibrary</AssemblyReference>
       <AssemblyReference>UiPath.Web.Activities.Design</AssemblyReference>
       <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>CB06B9F0A5F_ecs_sub_.hLHRo2srGIB1Zr8nr3ZBoJG</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="SaveAssessment" sap:VirtualizedContainerService.HintSize="685.2,7679.2" sap2010:WorkflowViewState.IdRef="Sequence_1">

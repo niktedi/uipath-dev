@@ -100,6 +100,7 @@
       <x:String>UiPath.Productivity.Activities.Contracts</x:String>
       <x:String>UiPath.GSuite</x:String>
       <x:String>System.Globalization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.CB06B9F0A5F_ecs_sub_search_Create.Bundle</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -180,6 +181,7 @@
       <AssemblyReference>Newtonsoft.Json</AssemblyReference>
       <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>CB06B9F0A5F_ecs_sub_.hLHRo2srGIB1Zr8nr3ZBoJG</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="GetOrder" sap:VirtualizedContainerService.HintSize="685.2,5128.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
