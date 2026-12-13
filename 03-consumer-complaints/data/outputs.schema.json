@@ -1,0 +1,121 @@
+{
+  "type": "object",
+  "required": [
+    "complaintId",
+    "regime",
+    "conformity",
+    "materiality",
+    "recommendedRemedy",
+    "nextStep",
+    "withinLiabilityPeriod",
+    "legalBasis",
+    "escalated",
+    "expertAnswer",
+    "memoryUsed",
+    "relation",
+    "relatedComplaintId",
+    "summary",
+    "replyBody"
+  ],
+  "properties": {
+    "complaintId": {
+      "type": "string",
+      "description": "Copy of the complaintId input."
+    },
+    "regime": {
+      "type": "string",
+      "description": "Liability regime. Take GetOrder.out_Regime as is. NeedsInterpretation means a sole trader whose consumer status is a question for the lawyer; keep it unless that question is answered. If the order was not found, use NeedsInterpretation.",
+      "enum": [
+        "ConsumerNonConformity",
+        "CivilCodeWarranty",
+        "NeedsInterpretation"
+      ]
+    },
+    "conformity": {
+      "type": "string",
+      "description": "NonConforming if the description shows a defect or the goods do not match the contract. Conforming if the goods work and the complaint is about something else, e.g. damage to other property or lost time. Unclear if facts are missing or the order was not found.",
+      "enum": [
+        "NonConforming",
+        "Conforming",
+        "Unclear"
+      ]
+    },
+    "materiality": {
+      "type": "string",
+      "description": "Only when conformity is NonConforming and customerDemand is PriceReduction or Withdrawal; otherwise NotApplicable. A lack of conformity is presumed material (art. 43e ust. 4 UoPK): set NotMaterial only from a lawyer's answer, never on your own judgement.",
+      "enum": [
+        "Material",
+        "NotMaterial",
+        "NotApplicable"
+      ]
+    },
+    "recommendedRemedy": {
+      "type": "string",
+      "description": "Remedy the shop should offer. Repair or replacement first; price reduction or withdrawal only for a material lack of conformity or when repair and replacement are impossible. None when nextStep is ProposeRejection, RequestEvidence or LawyerReview.",
+      "enum": [
+        "Repair",
+        "Replacement",
+        "PriceReduction",
+        "Withdrawal",
+        "None"
+      ]
+    },
+    "nextStep": {
+      "type": "string",
+      "description": "Proposed next step for the service employee. Accept* when the complaint should be accepted with that remedy. ProposeRejection only when the retrieved documents support it, e.g. outside the liability period. RequestEvidence when facts are missing, e.g. the order was not found. LawyerReview when the claim is not covered by the retrieved documents (e.g. compensation for other damage) or a question of interpretation stays unresolved.",
+      "enum": [
+        "AcceptAndRepair",
+        "AcceptAndReplace",
+        "AcceptPriceReduction",
+        "AcceptWithdrawal",
+        "RequestEvidence",
+        "ProposeRejection",
+        "LawyerReview"
+      ]
+    },
+    "withinLiabilityPeriod": {
+      "type": "boolean",
+      "description": "Copy of GetOrder.out_WithinLiabilityPeriod; false if the order was not found."
+    },
+    "legalBasis": {
+      "type": "array",
+      "description": "Provisions that support this assessment, taken only from retrieved fragments: the number from the first line of a fragment, e.g. 'art. 43d UoPK', 'art. 556 KC', '§ 5 Regulamin DemoTech'. Only provisions that apply to this complaint, not general provisions, annexes or articles found by chance. Never cite a provision that was not retrieved. Empty array if there is no support.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalated": {
+      "type": "boolean",
+      "description": "True if InterpretationReview was called in this run, whether the lawyer or a stored lawyer resolution answered it."
+    },
+    "expertAnswer": {
+      "type": "string",
+      "description": "Answer to InterpretationReview (Yes or No) with the lawyer's explanation. For a stored resolution: '<Yes or No> (stored resolution for <AnsweredFor>): <explanation>'. Empty string if there was no answer or a stored resolution was not applied."
+    },
+    "memoryUsed": {
+      "type": "boolean",
+      "description": "True if the InterpretationReview answer came from a stored lawyer resolution of another complaint (output.AnsweredFor differs from complaintId), whether or not it was applied."
+    },
+    "relation": {
+      "type": "string",
+      "description": "Compare this complaint with earlier complaints for the same order from GetOrder.out_RelatedComplaints. SameIssue if the customer describes the same problem again (in any wording); DifferentIssue if earlier complaints concern a different problem; None if GetOrder returned no earlier complaints. The relation never changes the assessment: assess this complaint fully and independently.",
+      "enum": [
+        "SameIssue",
+        "DifferentIssue",
+        "None"
+      ]
+    },
+    "relatedComplaintId": {
+      "type": "string",
+      "description": "complaintId of the most similar earlier complaint from GetOrder.out_RelatedComplaints when relation is SameIssue or DifferentIssue; empty string when None."
+    },
+    "summary": {
+      "type": "string",
+      "description": "English, max 600 characters, for the service employee: key facts (order, dates, regime), reasoning and the proposed step. When relation is SameIssue, include 'Possibly the same issue as {relatedComplaintId}'. When a stored lawyer resolution was used, name the complaint it came from."
+    },
+    "replyBody": {
+      "type": "string",
+      "description": "Polish plain-text reply to the customer, without a subject and without a closing signature (both are added automatically). Start with a greeting: the customer name from GetOrder if found, otherwise 'Szanowni Państwo'. Explain the assessment and the next step, name the legal basis, take deadlines only from the retrieved documents and promise nothing beyond nextStep. ProposeRejection: give the reason. RequestEvidence: say exactly what is missing. LawyerReview: say the complaint is being analysed and the answer will follow by the response due date. SameIssue: refer to the earlier complaint by its number and date."
+    }
+  }
+}
